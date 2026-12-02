@@ -1,5 +1,6 @@
 /* ============================================================
-   交互：时钟 / 主题 / 风格 / 菜单 / 导航高亮 / 滚动头
+   Fluxion 风 · 交互
+   渐入 / 时钟 / 主题 / 风格 / 菜单 / 标签页 / 导航高亮
    ============================================================ */
 (function () {
   'use strict';
@@ -8,18 +9,16 @@
   var THEME_KEY = 'd5-theme';
   var MODE_KEY = 'd5-mode';
 
-  /* ---------- 主题 ---------- */
+  /* ---------- 主题（fluxion 默认黑，可切亮） ---------- */
   var saved = null;
   try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
   if (saved) root.dataset.theme = saved;
 
   var themeBtn = document.getElementById('themeBtn');
   if (themeBtn) themeBtn.addEventListener('click', function () {
-    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    var next = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = next;
     try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#121211' : '#ECE9E2');
   });
 
   /* ---------- 时钟 ---------- */
@@ -30,18 +29,17 @@
     var p = function (n) { return n < 10 ? '0' + n : String(n); };
     clock.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
   }
-  tickClock();
-  setInterval(tickClock, 1000);
+  if (clock) { tickClock(); setInterval(tickClock, 1000); }
 
   /* ---------- 风格切换（文案） ---------- */
   var MODES = {
     neko: {
       title: '你好喵，我是 <em>deepseekv5</em>。',
-      foot: '本站纯静态 · 没有统计 · 安心看喵'
+      foot: '本站纯静态 · 没有统计 · 安心浏览喵'
     },
     funny: {
       title: '你好，我是 deepseekv5<em>（真人）</em>。',
-      foot: '本站纯静态 · 没有追踪 · 想看多久看多久'
+      foot: '本站纯静态 · 没有追踪 · 连我自己都不知道有多少人看过'
     },
     terminal: {
       title: 'deepseekv5@macbook ~ % <em>whoami</em>',
@@ -49,19 +47,19 @@
     },
     paper: {
       title: '你好，我是 <em>deepseekv5</em>。',
-      foot: '本站无广告 · 无追踪'
+      foot: '本报为纯静态页面 · 无广告 · 无追踪'
     },
     blueprint: {
       title: 'PROFILE SHEET / <em>REV. 2026</em>',
-      foot: 'DRAFT'
+      foot: 'DRAFT · 参数可能变更'
     },
     note: {
       title: '放学后写的代码，<em>都记在这里</em>。',
-      foot: '写完了，谢谢你看'
+      foot: '写完啦，谢谢看到这里'
     },
     pixel: {
       title: 'PLAYER 1 READY<em>.</em> PRESS START',
-      foot: 'THANKS FOR PLAYING'
+      foot: 'INSERT COIN TO CONTINUE'
     }
   };
 
@@ -101,17 +99,53 @@
     });
   }
 
-  /* ---------- 头部滚动态 ---------- */
-  var head = document.querySelector('.head');
+  /* ---------- Tabs ---------- */
+  [].slice.call(document.querySelectorAll('.tabs')).forEach(function (tabs) {
+    var btns = [].slice.call(tabs.querySelectorAll('button'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+        b.setAttribute('aria-selected', 'true');
+        var id = b.getAttribute('data-tab');
+        [].slice.call(tabs.parentNode.querySelectorAll('.tab-panel')).forEach(function (p) {
+          p.classList.toggle('on', p.id === id);
+        });
+      });
+    });
+  });
+
+  /* ---------- Motion 渐入 ---------- */
+  var motion = [].slice.call(document.querySelectorAll('.motion-pending'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('motion-in');
+          en.target.classList.remove('motion-pending');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    motion.forEach(function (el, i) {
+      el.style.transitionDelay = (i % 6) * 60 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    motion.forEach(function (el) { el.classList.add('motion-in'); el.classList.remove('motion-pending'); });
+  }
+
+  /* ---------- 导航高亮 ---------- */
+  var links = [].slice.call(document.querySelectorAll('.nav-pill a[href^="#"]'));
   function onScroll() {
-    if (head) head.classList.toggle('scrolled', window.scrollY > 12);
-    var links = [].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
-    var pos = window.scrollY + 130, cur = -1;
+    var pos = window.scrollY + 140, cur = -1;
     links.forEach(function (a, i) {
       var sec = document.querySelector(a.getAttribute('href'));
       if (sec && sec.offsetTop <= pos) cur = i;
     });
-    links.forEach(function (a, i) { a.classList.toggle('cur', i === cur); });
+    links.forEach(function (a, i) {
+      if (i === cur) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
