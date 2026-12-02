@@ -1,38 +1,124 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-skin="paper" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="robots" content="noindex" />
 <title>页面未找到 · deepseekv5</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#000000" />
 <style>
-  :root{--paper:#f7f4ee;--ink:#16150f;--ink-2:#4b4739;--rule:#c9c3b4;--accent:#2f5d46;
-    --serif:"Iowan Old Style",Palatino,Georgia,"Songti SC",serif;
-    --mono:ui-monospace,"SF Mono",Menlo,monospace}
-  body{margin:0;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;align-items:center;
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78}
-  .box{max-width:520px;margin:0 auto;padding:40px 26px}
-  .code{font-family:var(--serif);font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1}
-  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink-2);margin:14px 0 22px;text-transform:uppercase}
-  hr{border:0;height:1px;background:var(--rule);margin:0 0 22px}
-  p{color:var(--ink-2);font-size:15px;margin:0 0 6px}
-  ul{margin:20px 0 0;padding:0;list-style:none;font-size:14px}
-  li{padding:6px 0;border-bottom:1px solid var(--rule)}
-  a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);border-bottom:1px solid var(--accent)}
+  :root {
+    --bg: #000; --fg: #f5f5f7; --fg-2: rgba(245,245,247,.72); --fg-3: rgba(245,245,247,.48);
+    --line: rgba(255,255,255,.1); --card: rgba(255,255,255,.045);
+    --accent: #2997ff; --accent-2: #a970ff; --accent-3: #ff375f;
+    --ease: cubic-bezier(.4,0,.2,1); --ease-spring: cubic-bezier(.25,1,.35,1);
+    --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+    --display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', system-ui, sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: var(--bg); color: var(--fg); font-family: var(--sans);
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 45% 55% at 22% 30%, rgba(120,80,220,.45), transparent 68%),
+      radial-gradient(ellipse 50% 50% at 78% 22%, rgba(30,120,235,.4), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 55% 82%, rgba(235,60,120,.35), transparent 70%);
+    background-attachment: fixed;
+  }
+  .wrap { width: min(560px, calc(100% - 48px)); text-align: center; padding: 80px 0; }
+  .code {
+    font-family: var(--display); font-size: clamp(96px, 22vw, 180px); font-weight: 700;
+    letter-spacing: -.055em; line-height: 1;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .sub {
+    margin-top: 18px; font-family: var(--mono); font-size: 12px;
+    letter-spacing: .28em; text-transform: uppercase; color: var(--fg-3);
+  }
+  .msg {
+    margin: 28px auto 36px; font-family: var(--sans); font-size: 19px; line-height: 1.55;
+    letter-spacing: -.012em; color: var(--fg-2); max-width: 22em;
+  }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 48px; padding: 0 24px; border-radius: 980px;
+    font-family: var(--sans); font-size: 16px; font-weight: 500; letter-spacing: -.012em;
+    text-decoration: none; transition: transform .35s var(--ease-spring), background .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: scale(.97); }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    box-shadow: 0 4px 18px rgba(41,151,255,.32);
+  }
+  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, #fff); box-shadow: 0 10px 32px rgba(41,151,255,.42); }
+  .btn-ghost {
+    background: var(--card); color: var(--fg); border: 1px solid rgba(255,255,255,.18);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.08); }
+  .links {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; text-align: left;
+  }
+  .links a {
+    display: flex; flex-direction: column; gap: 5px; padding: 18px 20px;
+    border: 1px solid var(--line); border-radius: 20px; background: var(--card);
+    text-decoration: none; color: var(--fg);
+    transition: transform .45s var(--ease-spring), background .4s, border-color .4s, box-shadow .45s;
+  }
+  .links a:hover {
+    transform: translateY(-4px); background: rgba(255,255,255,.08);
+    border-color: rgba(255,255,255,.18); box-shadow: 0 18px 40px rgba(0,0,0,.32);
+  }
+  .links .t { font-family: var(--display); font-size: 15px; font-weight: 600; letter-spacing: -.012em; }
+  .links .d { font-family: var(--sans); font-size: 12.5px; color: var(--fg-3); line-height: 1.45; }
+  .foot {
+    margin-top: 40px; font-family: var(--mono); font-size: 11px;
+    letter-spacing: .12em; color: var(--fg-3);
+  }
+  @media (max-width: 560px) {
+    .code { font-size: 88px; }
+    .msg { font-size: 17px; }
+    .links { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<div class="box">
-  <div class="code">404</div>
-  <div class="mono">Page not found</div>
-  <hr />
-  <p>这个地址下没有内容。可能是链接过期，或者页面已经移走。</p>
-  <ul>
-    <li><a href="/">返回个人主页</a></li>
-    <li><a href="https://deepseekv5.github.io/jutian-studio/">巨天工作室官网</a></li>
-    <li><a href="https://github.com/deepseekv5">GitHub 仓库</a></li>
-    <li><a href="/sitemap.html">站点地图</a></li>
-  </ul>
-</div>
+  <div class="wrap">
+    <div class="code">404</div>
+    <div class="sub">Page not found</div>
+    <p class="msg">这个地址下没有内容。可能是链接过期，或者页面已经移走。</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="/">回到首页</a>
+      <a class="btn btn-ghost" href="/sitemap.html">站点地图</a>
+    </div>
+
+    <div class="links">
+      <a href="/">
+        <span class="t">个人主页</span>
+        <span class="d">deepseekv5 的作品与想法</span>
+      </a>
+      <a href="/jutian-studio/">
+        <span class="t">巨天工作室</span>
+        <span class="d">独立技术工作室官网</span>
+      </a>
+      <a href="/jutian-agent/">
+        <span class="t">巨天 Agent</span>
+        <span class="d">桌面 AI 智能体产品官网</span>
+      </a>
+      <a href="/novels-lock.html">
+        <span class="t">小说区</span>
+        <span class="d">两篇化名校园故事 · 需密码</span>
+      </a>
+    </div>
+
+    <div class="foot">© 2026 DEEPSEEKV5 · ALL RIGHTS RESERVED</div>
+  </div>
 </body>
 </html>

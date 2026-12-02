@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-skin="paper" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>站点地图 · deepseekv5</title>
 <meta name="description" content="deepseekv5 个人主页、巨天工作室官网、巨天 Agent 产品官网的完整站点地图，列出全部页面与章节地址，并给出给搜索引擎的 XML 站点地图位置。" />
-<meta name="theme-color" content="#f7f4ee" />
-<meta name="keywords" content="站点地图,sitemap,deepseekv5,巨天工作室,巨天Agent,个人主页" />
+<meta name="theme-color" content="#000000" />
 <meta name="robots" content="index, follow" />
 <meta name="google-site-verification" content="0QuN1OhIfbTyOqvgfSHFW5g3BDeg6sVZmkN8u-fIl1M" />
 <link rel="canonical" href="https://deepseekv5.github.io/sitemap.html" />
@@ -15,166 +14,189 @@
 <meta property="og:title" content="站点地图 · deepseekv5" />
 <meta property="og:description" content="三个站点的全部页面与章节地址一览。" />
 <meta property="og:image" content="https://deepseekv5.github.io/assets/og.png" />
-<meta property="og:site_name" content="deepseekv5" />
 <meta property="og:locale" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7f4ee'/%3E%3Cpath d='M8 7h16v3H11v12h13v3H8z' fill='%2335634b'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="assets/css/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32'%3E%3Cstop stop-color='%232997ff'/%3E%3Cstop offset='1' stop-color='%23a970ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E" />
 </head>
 <body>
 
-<header class="head">
-  <div class="wrap head-inner">
-    <a class="brand" href="/"><b>deepseekv5</b><span>SITEMAP</span></a>
-    <nav class="nav" id="nav">
-      <a href="/">个人主页</a>
-      <a href="/jutian-studio/">巨天工作室</a>
-      <a href="/jutian-agent/">巨天 Agent</a>
-      <a href="https://github.com/deepseekv5" target="_blank" rel="noopener">GitHub</a>
+<header class="nav" role="banner">
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">d5</span>
+      <span class="brand-name">deepseekv5</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#sites">站点</a>
+      <a href="#repos">代码仓库</a>
     </nav>
-    <div class="head-tools">
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深浅主题">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4" stroke-linecap="round"/></svg>
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20.5 13.2A8.6 8.6 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg>
+    <div class="nav-right">
+      <select class="mode-select" id="modeSelect" aria-label="界面风格">
+        <option value="normal">正常</option>
+        <option value="neko">猫娘</option>
+        <option value="funny">搞笑</option>
+        <option value="terminal">终端</option>
+        <option value="paper">报纸</option>
+        <option value="blueprint">蓝图</option>
+        <option value="note">手账</option>
+        <option value="pixel">像素</option>
+      </select>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.5 13.2A8.6 8.6 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg>
       </button>
-      <button class="burger" id="burger" type="button" aria-label="菜单"><i></i></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="菜单" aria-expanded="false"><i></i><i></i></button>
     </div>
   </div>
 </header>
 
-<main>
-  <section class="hero" id="top">
-    <div class="wrap">
-      <dl class="hero-meta">
-        <div><dt>Sites</dt><dd>3 个站点</dd></div>
-        <div><dt>Sections</dt><dd>26 个章节</dd></div>
-        <div><dt>Updated</dt><dd>2026-10-03</dd></div>
-      </dl>
+<main id="top" role="main">
 
-      <h1 class="hero-title">
-        站点地图
-        <small>All pages of deepseekv5</small>
-      </h1>
-
-      <div class="hero-body">
-        <div>
-          <p class="hero-lede">这一页把三个站点的全部页面和章节列在一起，方便你直接跳到想去的地方，也方便搜索引擎顺着链接把整站爬完。</p>
-          <p class="hero-lede">三个站点都在 GitHub Pages 上，纯静态、无追踪、无 Cookie，内容长期可访问。</p>
-        </div>
-        <aside class="hero-aside">
-          <span class="label">给搜索引擎的版本</span>
-          <p>本页是给人看的。给爬虫的 XML 站点地图在 <a href="/sitemap.xml">/sitemap.xml</a>，抓取规则在 <a href="/robots.txt">/robots.txt</a>。提交 sitemap 后，Google 通常 1–3 天开始抓取，Bing 更快。</p>
-        </aside>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal">
+        <span class="dot"></span>
+        3 个站点 · 26 个章节
+      </div>
+      <h1 class="reveal reveal-d1">站点<span class="grad">地图</span>。</h1>
+      <p class="hero-sub reveal reveal-d2">这一页把三个站点的全部页面和章节列在一起，方便你直接跳到想去的地方。</p>
+      <div class="hero-actions reveal reveal-d3">
+        <a class="btn btn-primary btn-lg" href="#sites">开始浏览
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="/sitemap.xml">XML 站点地图</a>
       </div>
     </div>
   </section>
 
+  <!-- ============ 站点 ============ -->
   <section class="section" id="sites">
     <div class="wrap">
-      <div class="sec-head">
-        <div><span class="sec-num">01</span><h2>站点与章节</h2></div>
-        <p class="sec-note">点任意一条直接跳转对应页面与位置。</p>
+      <div class="section-head reveal">
+        <span class="kicker">站点与章节</span>
+        <h2>三个站点，<br />全部<span class="grad">章节</span>。</h2>
+        <p class="section-lead">点任意一条直接跳转对应页面与位置。</p>
       </div>
 
-      <article class="entry">
-        <div class="entry-side">
-          <span class="label">站点一</span>
-          <h3 class="entry-name">deepseekv5</h3>
-          <dl class="entry-spec">
-            <div><dt>地址</dt><dd>deepseekv5.github.io</dd></div>
-            <div><dt>章节</dt><dd>8 个</dd></div>
-          </dl>
-        </div>
-        <div class="entry-body">
-          <p>个人主页：自我介绍、正在做的事、开源作品、用的工具和一些想法。</p>
-          <ul class="points">
-            <li><i>01</i><a class="tlink" href="/">页面顶部</a></li>
-            <li><i>02</i><a class="tlink" href="/#intro">自我介绍</a></li>
-            <li><i>03</i><a class="tlink" href="/#now">现在在做什么</a></li>
-            <li><i>04</i><a class="tlink" href="/#work">作品</a></li>
-            <li><i>05</i><a class="tlink" href="/#tools">我用的工具</a></li>
-            <li><i>06</i><a class="tlink" href="/#notes">一些想法</a></li>
-            <li><i>07</i><a class="tlink" href="/#log">记录</a></li>
-            <li><i>08</i><a class="tlink" href="/#contact">联系</a></li>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-badge">站点一 · 个人主页</div>
+          <div class="card-thumb"><span class="glyph">d5</span></div>
+          <h3>deepseekv5</h3>
+          <div class="claim">自我介绍、在做的事、开源作品、想法。</div>
+          <ul style="margin-top:18px;display:grid;gap:8px">
+            <li><a class="card-link" href="/">页面顶部 <span class="arrow">→</span></a></li>
+            <li><a class="card-link" href="/#works">作品 <span class="arrow">→</span></a></li>
+            <li><a class="card-link" href="/#now">在做什么 <span class="arrow">→</span></a></li>
+            <li><a class="card-link" href="/#notes">想法 <span class="arrow">→</span></a></li>
+            <li><a class="card-link" href="/#novels">小说 <span class="arrow">→</span></a></li>
           </ul>
-        </div>
-      </article>
+        </article>
 
-      <article class="entry">
-        <div class="entry-side">
-          <span class="label">站点二</span>
-          <h3 class="entry-name">巨天工作室</h3>
-          <dl class="entry-spec">
-            <div><dt>地址</dt><dd>deepseekv5.github.io/jutian-studio</dd></div>
-            <div><dt>章节</dt><dd>8 个</dd></div>
-          </dl>
-        </div>
-        <div class="entry-body">
-          <p>工作室官网：来历、四个项目、技术选型、工作方式、更新记录与常见问题。</p>
-          <ul class="points">
-            <li><i>01</i><a class="tlink" href="/jutian-studio/">页面顶部</a></li>
-            <li><i>02</i><a class="tlink" href="/jutian-studio/#about">关于工作室</a></li>
-            <li><i>03</i><a class="tlink" href="/jutian-studio/#projects">项目</a></li>
-            <li><i>04</i><a class="tlink" href="/jutian-studio/#stack">技术选型</a></li>
-            <li><i>05</i><a class="tlink" href="/jutian-studio/#how">工作方式</a></li>
-            <li><i>06</i><a class="tlink" href="/jutian-studio/#log">更新记录</a></li>
-            <li><i>07</i><a class="tlink" href="/jutian-studio/#faq">常见问题</a></li>
-            <li><i>08</i><a class="tlink" href="/jutian-studio/#contact">联系</a></li>
+        <article class="card reveal reveal-d1">
+          <div class="card-badge">站点二 · 工作室官网</div>
+          <div class="card-thumb"><span class="glyph">巨</span></div>
+          <h3>巨天工作室</h3>
+          <div class="claim">项目、工作方式、技术、常见问题。</div>
+          <ul style="margin-top:18px;display:grid;gap:8px">
+            <li><a class="card-link" href="/jutian-studio/">页面顶部 <span class="arrow">→</span></a></li>
+            <li><a class="card-link" href="/jutian-studio/#products">项目 <span class="arrow">→</span></a></li>
+            <li><a class="card-link" href="/jutian-studio/#how">工作方式 <span class="arrow">→</span></a></li>
+            <li><a class="card-link" href="/jutian-studio/#stack">技术 <span class="arrow">→</span></a></li>
+            <li><a class="card-link" href="/jutian-studio/#faq">常见问题 <span class="arrow">→</span></a></li>
           </ul>
-        </div>
-      </article>
+        </article>
 
-      <article class="entry">
-        <div class="entry-side">
-          <span class="label">站点三</span>
-          <h3 class="entry-name">巨天 Agent</h3>
-          <dl class="entry-spec">
-            <div><dt>地址</dt><dd>deepseekv5.github.io/jutian-agent</dd></div>
-            <div><dt>章节</dt><dd>10 个</dd></div>
-          </dl>
-        </div>
-        <div class="entry-body">
-          <p>产品官网：它是什么、六项能力、五档思考程度、技术规格、使用场景与路线图。</p>
-          <ul class="points">
-            <li><i>01</i><a class="tlink" href="/jutian-agent/">页面顶部</a></li>
-            <li><i>02</i><a class="tlink" href="/jutian-agent/#what">它是什么</a></li>
-            <li><i>03</i><a class="tlink" href="/jutian-agent/#cap">能力清单</a></li>
-            <li><i>04</i><a class="tlink" href="/jutian-agent/#ui">界面</a></li>
-            <li><i>05</i><a class="tlink" href="/jutian-agent/#think">思考程度</a></li>
-            <li><i>06</i><a class="tlink" href="/jutian-agent/#spec">技术规格</a></li>
-            <li><i>07</i><a class="tlink" href="/jutian-agent/#use">使用场景</a></li>
-            <li><i>08</i><a class="tlink" href="/jutian-agent/#road">路线图</a></li>
-            <li><i>09</i><a class="tlink" href="/jutian-agent/#faq">常见问题</a></li>
-            <li><i>10</i><a class="tlink" href="/jutian-agent/#get">如何获取</a></li>
+        <article class="card reveal reveal-d2">
+          <div class="card-badge">站点三 · 产品官网</div>
+          <div class="card-thumb"><span class="glyph">巨</span></div>
+          <h3>巨天 Agent</h3>
+          <div class="claim">它是什么、能力、思考程度、规格。</div>
+          <ul style="margin-top:18px;display:grid;gap:8px">
+            <li><a class="card-link" href="/jutian-agent/">页面顶部 <span class="arrow">→</span></a></li>
+            <li><a class="card-link" href="/jutian-agent/#cap">能力清单 <span class="arrow">→</span></a></li>
+            <li><a class="card-link" href="/jutian-agent/#think">思考程度 <span class="arrow">→</span></a></li>
+            <li><a class="card-link" href="/jutian-agent/#spec">技术规格 <span class="arrow">→</span></a></li>
+            <li><a class="card-link" href="/jutian-agent/#road">路线图 <span class="arrow">→</span></a></li>
           </ul>
-        </div>
-      </article>
+        </article>
+      </div>
     </div>
   </section>
 
+  <!-- ============ 代码仓库 ============ -->
   <section class="section" id="repos">
     <div class="wrap">
-      <div class="sec-head">
-        <div><span class="sec-num">02</span><h2>代码仓库</h2></div>
-        <p class="sec-note">全部开源，可直接 clone 或 fork。</p>
+      <div class="section-head reveal">
+        <span class="kicker">代码仓库</span>
+        <h2>全部<span class="grad">开源</span>。</h2>
+        <p class="section-lead">所有作品公开在 GitHub，可直接 clone 或 fork。</p>
       </div>
-      <ul class="points">
-        <li><i>01</i><a class="tlink" href="https://github.com/deepseekv5/jutian-studio" target="_blank" rel="noopener">jutian-studio（工作室官网源码）</a></li>
-        <li><i>02</i><a class="tlink" href="https://github.com/deepseekv5/jutian-agent" target="_blank" rel="noopener">jutian-agent（产品官网源码）</a></li>
-        <li><i>03</i><a class="tlink" href="https://github.com/deepseekv5/deepseekv5.github.io" target="_blank" rel="noopener">deepseekv5.github.io（个人主页源码）</a></li>
-        <li><i>04</i><a class="tlink" href="https://github.com/deepseekv5/kittenN-cyberpunk-editor" target="_blank" rel="noopener">kittenN-cyberpunk-editor</a></li>
-        <li><i>05</i><a class="tlink" href="https://github.com/deepseekv5/arcadia-base" target="_blank" rel="noopener">arcadia-base</a></li>
-        <li><i>06</i><a class="tlink" href="https://github.com/deepseekv5/WineAppRunner" target="_blank" rel="noopener">WineAppRunner</a></li>
-      </ul>
+
+      <div class="grid-2">
+        <div class="tile reveal">
+          <div class="tile-icon">01</div>
+          <h3>jutian-studio</h3>
+          <p>巨天工作室官网源码。</p>
+          <div class="card-actions" style="margin-top:18px">
+            <a class="card-link" href="https://github.com/deepseekv5/jutian-studio" target="_blank" rel="noopener">查看仓库 <span class="arrow">→</span></a>
+          </div>
+        </div>
+        <div class="tile reveal reveal-d1">
+          <div class="tile-icon">02</div>
+          <h3>deepseekv5.github.io</h3>
+          <p>个人主页源码，含小说区。</p>
+          <div class="card-actions" style="margin-top:18px">
+            <a class="card-link" href="https://github.com/deepseekv5/deepseekv5.github.io" target="_blank" rel="noopener">查看仓库 <span class="arrow">→</span></a>
+          </div>
+        </div>
+        <div class="tile reveal">
+          <div class="tile-icon">03</div>
+          <h3>kittenN-cyberpunk-editor</h3>
+          <p>编程猫编辑器深色玻璃主题。</p>
+          <div class="card-actions" style="margin-top:18px">
+            <a class="card-link" href="https://github.com/deepseekv5/kittenN-cyberpunk-editor" target="_blank" rel="noopener">查看仓库 <span class="arrow">→</span></a>
+          </div>
+        </div>
+        <div class="tile reveal reveal-d1">
+          <div class="tile-icon">04</div>
+          <h3>arcadia-base</h3>
+          <p>浏览器里的 3D 地图运行器。</p>
+          <div class="card-actions" style="margin-top:18px">
+            <a class="card-link" href="https://github.com/deepseekv5/arcadia-base" target="_blank" rel="noopener">查看仓库 <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
+
+  <!-- ============ 机器可读 ============ -->
+  <section class="cta">
+    <div class="cta-bg" aria-hidden="true"></div>
+    <div class="wrap cta-in reveal">
+      <h2>给搜索引擎的<span class="grad">版本</span>。</h2>
+      <p>本页是给人看的。给爬虫的 XML 站点地图在 /sitemap.xml，抓取规则在 /robots.txt。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="/sitemap.xml">sitemap.xml
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="/robots.txt">robots.txt</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<footer class="foot">
+<footer class="foot" role="contentinfo">
   <div class="wrap">
     <div class="foot-top">
-      <div>
-        <div class="foot-brand">deepseekv5<span>SITEMAP</span></div>
+      <div class="foot-brand">
+        <b>deepseekv5</b>
+        <span class="s">Sitemap · Since 2026</span>
+        <p>三个站点的全部页面与章节地址一览。</p>
       </div>
       <div>
         <h5>站点</h5>
@@ -189,13 +211,18 @@
         <ul>
           <li><a href="/sitemap.xml">sitemap.xml</a></li>
           <li><a href="/robots.txt">robots.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>相关</h5>
+        <ul>
           <li><a href="https://github.com/deepseekv5" target="_blank" rel="noopener">GitHub</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-note">
-      <span>© 2026 deepseekv5</span>
-      <span>最后更新 2026-10-03</span>
+      <span>© 2026 deepseekv5 · 站点地图</span>
+      <span>最后更新 2026-12-03</span>
     </div>
   </div>
 </footer>
