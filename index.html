@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>deepseekv5 — 中学生独立开发者的开源作品</title>
 <meta name="description" content="deepseekv5 的个人主页：来自中国的中学生、独立开发者、巨天工作室主理人。开源作品涵盖桌面工具、3D 网页运行器、编辑器主题增强，以及桌面 AI 智能体巨天 Agent。" />
-<meta name="theme-color" content="#000000" />
+<meta name="theme-color" content="#ffffff" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="google-site-verification" content="0QuN1OhIfbTyOqvgfSHFW5g3BDeg6sVZmkN8u-fIl1M" />
 <link rel="canonical" href="https://deepseekv5.github.io/" />
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="assets/css/style.css" as="style" />
 <link rel="stylesheet" href="assets/css/style.css" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32'%3E%3Cstop stop-color='%23ff9f0a'/%3E%3Cstop offset='1' stop-color='%23ff375f'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' fill='%23fff' text-anchor='middle'%3Ed5%3C/text%3E%3C/svg%3E" />
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -53,31 +53,19 @@
       <span class="brand-mark">d5</span>
       <span class="brand-name">deepseekv5</span>
     </a>
-    <nav class="nav-links" id="navLinks">
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
       <a href="#works">作品</a>
       <a href="#now">在做什么</a>
       <a href="#about">关于</a>
       <a href="#notes">想法</a>
-      <a href="#changelog">更新</a>
       <a href="#novels">小说</a>
-      <a href="#contact">联系</a>
     </nav>
     <div class="nav-right">
-      <select class="mode-select" id="modeSelect" aria-label="界面风格">
-        <option value="normal">正常</option>
-        <option value="neko">猫娘</option>
-        <option value="funny">搞笑</option>
-        <option value="terminal">终端</option>
-        <option value="paper">报纸</option>
-        <option value="blueprint">蓝图</option>
-        <option value="note">手账</option>
-        <option value="pixel">像素</option>
-      </select>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4" stroke-linecap="round"/></svg>
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.5 13.2A8.6 8.6 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20.5 13.2A8.6 8.6 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg>
       </button>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="菜单" aria-expanded="false"><i></i><i></i></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="菜单" aria-controls="navLinks" aria-expanded="false"><i></i><i></i></button>
     </div>
   </div>
 </header>
@@ -86,27 +74,24 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-content">
-      <div class="hero-eyebrow reveal">
-        <span class="dot"></span>
-        来自中国 · 中学生 · 独立开发者
-      </div>
-      <h1 class="reveal reveal-d1" data-v="title">
-        你好，<br />我是 <span class="grad">deepseekv5</span>。
-      </h1>
-      <p class="hero-sub reveal reveal-d2" data-v="sub">放学后写代码，写完了就开源。</p>
+    <div class="wrap hero-in">
+      <p class="eyebrow reveal"><span class="dot"></span>来自中国 · 中学生 · 独立开发者</p>
+      <h1 class="reveal reveal-d1">你好，我是 <span class="grad">deepseekv5</span>。</h1>
+      <p class="hero-sub reveal reveal-d2">放学后写代码，写完了就开源。<br />这是我在课业之外做的事，全部公开。</p>
       <div class="hero-actions reveal reveal-d3">
-        <a class="btn btn-primary btn-lg" href="#works">看看我做的东西
-          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-ghost btn-lg" href="novels-lock.html">小说区（密码）</a>
+        <a class="btn btn-primary" href="#works">看看我做的东西 <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="https://github.com/deepseekv5" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
       </div>
+    </div>
+    <div class="hero-foot wrap reveal reveal-d4">
+      <span>向下滚动</span>
+      <span class="rule"></span>
+      <span class="mono">2026</span>
     </div>
   </section>
 
   <!-- ============ 数据 ============ -->
-  <section class="section" style="padding-top:clamp(64px,8vw,110px)">
+  <section class="section section-tight">
     <div class="wrap">
       <div class="stats">
         <div class="stat reveal"><div class="stat-num">3<small>个</small></div><div class="stat-label">开源项目</div></div>
@@ -121,15 +106,14 @@
   <section class="section" id="works">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="kicker">作品</span>
-        <h2>三个已发布的项目，<br />和一个<span class="grad">在孵化的</span>。</h2>
+        <span class="kicker">01 / 作品</span>
+        <h2>已发布的开源项目。</h2>
         <p class="section-lead">全部开源在 GitHub，随便看、随便改、随便 fork。</p>
       </div>
 
       <div class="cards">
         <article class="card reveal">
           <div class="card-badge">№ 01 · 编辑器主题 · MIT</div>
-          <div class="card-thumb"><span class="glyph">K</span></div>
           <h3>KittenN Editor</h3>
           <div class="claim">给积木编辑器换一套深色皮肤。</div>
           <p>起因只是晚上写代码时觉得编辑器太刺眼。用 Playwright 驱动本机 Chrome 打开编程猫 KittenN，注入一整套深色玻璃主题。</p>
@@ -141,7 +125,6 @@
 
         <article class="card reveal reveal-d1">
           <div class="card-badge">№ 02 · 3D 网页运行器</div>
-          <div class="card-thumb"><span class="glyph">A</span></div>
           <h3>Arcadia Base</h3>
           <div class="claim">在浏览器里走进别人搭好的地图。</div>
           <p>最花时间的是把 384 种方块贴图在构建期合成图集，运行时完全离线；其次是流体渲染的内部面剔除。</p>
@@ -153,7 +136,6 @@
 
         <article class="card reveal reveal-d2">
           <div class="card-badge">№ 03 · macOS 桌面工具</div>
-          <div class="card-thumb"><span class="glyph">W</span></div>
           <h3>WineAppRunner</h3>
           <div class="claim">在 Mac 上跑 exe，不装虚拟机。</div>
           <p>Wine 本身很好用，但它要求你懂命令行、X11、环境变量。这个项目把门槛拆掉：选文件、点运行、看日志。</p>
@@ -165,7 +147,6 @@
 
         <article class="card reveal reveal-d3">
           <div class="card-badge">№ 04 · 桌面 AI 智能体 · 预览</div>
-          <div class="card-thumb"><span class="glyph">巨</span></div>
           <h3>巨天 Agent</h3>
           <div class="claim">能干活的智能体，不是聊天框。</div>
           <p>投入最多的一个。能操作终端和文件，能写代码和 PPT，能听懂人话也能说话。五档思考程度由你定。</p>
@@ -178,13 +159,12 @@
     </div>
   </section>
 
-  
   <!-- ============ 关于 ============ -->
   <section class="section" id="about">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="kicker">关于</span>
-        <h2>放学后写代码，<br /><span class="grad">写完了就开源</span>。</h2>
+        <span class="kicker">02 / 关于</span>
+        <h2>放学后写代码，写完了就开源。</h2>
         <p class="section-lead">我是一名来自中国的中学生。这不是标签，是事实。这意味着更新节奏取决于课业松紧——这点我不掩饰。</p>
       </div>
 
@@ -217,16 +197,16 @@
   <section class="section" id="changelog">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="kicker">更新记录</span>
-        <h2>实际发生过的<span class="grad">事情</span>。</h2>
+        <span class="kicker">03 / 更新记录</span>
+        <h2>实际发生过的事情。</h2>
         <p class="section-lead">按时间倒序，只记实际发生的事。</p>
       </div>
 
       <ol class="list">
-        <li class="reveal"><span class="n">12-03</span><h3>官网改版</h3><p>改为 Apple 风格设计系统。大标题、克制配色、大圆角、毛玻璃导航、滚动渐显。</p></li>
+        <li class="reveal"><span class="n">12-03</span><h3>官网改版</h3><p>改为极简风格：去掉花哨渐变与特效，只保留排版、留白与清晰的层次。</p></li>
         <li class="reveal reveal-d1"><span class="n">10-19</span><h3>小说区扩写</h3><p>两篇化名写作的校园故事各扩至 8 章，共 16 章约 5.3 万字，密码进入。</p></li>
         <li class="reveal reveal-d2"><span class="n">10-03</span><h3>全站 SEO 优化</h3><p>结构化数据、OG 卡片、站点地图、分享图、FAQPage、图片 WebP。</p></li>
-        <li class="reveal reveal-d3"><span class="n">09-21</span><h3>八种界面风格</h3><p>正常 / 猫娘 / 搞笑 / 终端 / 报纸 / 蓝图 / 手账 / 像素，各自有独立的视觉骨架。</p></li>
+        <li class="reveal reveal-d3"><span class="n">09-21</span><h3>界面风格收敛</h3><p>从八种实验风格回归单一极简视觉，保留深浅主题切换。</p></li>
         <li class="reveal"><span class="n">08-29</span><h3>Arcadia Base 完成</h3><p>真实方块贴图、流体渲染、三模式相机与模型解析。</p></li>
         <li class="reveal reveal-d1"><span class="n">08-27</span><h3>开始开源</h3><p>GitHub 账号建立，第一批工具项目开始开源。</p></li>
       </ol>
@@ -237,15 +217,15 @@
   <section class="section" id="faq">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="kicker">常见问题</span>
-        <h2>被问过、<br />或者<span class="grad">迟早会被问到</span>的。</h2>
+        <span class="kicker">04 / 常见问题</span>
+        <h2>被问过、或者迟早会被问到的。</h2>
       </div>
       <div class="faq">
         <details class="reveal" open><summary>你是中学生？</summary><div class="a"><p>是的，我是一名来自中国的中学生。这不是标签，是事实。这意味着更新节奏取决于课业松紧——这点我不掩饰。</p></div></details>
         <details class="reveal"><summary>为什么所有项目都开源？</summary><div class="a"><p>两个原因。一是这些工具本来就是为「自己要用」而写的，开源不会损失什么；二是开源之后别人可以直接接手，项目不至于因为某天没人维护就彻底消失。</p></div></details>
         <details class="reveal"><summary>项目会长期维护吗？</summary><div class="a"><p>不做承诺。活跃的、自己每天都在用的项目会持续更新；用不上的会进入低频维护状态。所有代码开源，任何人都可以 fork 出去继续做。</p></div></details>
         <details class="reveal"><summary>可以商用吗？</summary><div class="a"><p>看具体项目的许可证。KittenN Cyberpunk Editor 是 MIT，可以商用；Arcadia Base 沿用上游许可条款。</p></div></details>
-        <details class="reveal"><summary>网站有没有统计脚本或 Cookie？</summary><div class="a"><p>没有。纯静态页面，不含统计、不含广告、不含 Cookie。深浅主题与风格偏好存在浏览器本地。</p></div></details>
+        <details class="reveal"><summary>网站有没有统计脚本或 Cookie？</summary><div class="a"><p>没有。纯静态页面，不含统计、不含广告、不含 Cookie。深浅主题偏好存在浏览器本地。</p></div></details>
         <details class="reveal"><summary>发现了 Bug 怎么反馈？</summary><div class="a"><p>在对应仓库开 Issue 是最快的方式。请附上系统版本、项目版本、复现步骤和完整报错信息。</p></div></details>
       </div>
     </div>
@@ -263,8 +243,8 @@
   <section class="section" id="now">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="kicker">现在</span>
-        <h2>三条主线并行，<br />外加一个<span class="grad">正在孵化</span>的。</h2>
+        <span class="kicker">05 / 现在</span>
+        <h2>三条主线并行，外加一个正在孵化的。</h2>
       </div>
 
       <ol class="list">
@@ -280,8 +260,8 @@
   <section class="section" id="notes">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="kicker">想法</span>
-        <h2>零散的、<br />可能会变的<span class="grad">看法</span>。</h2>
+        <span class="kicker">06 / 想法</span>
+        <h2>零散的、可能会变的看法。</h2>
         <p class="section-lead">按想到的先后排列。这些想法我随时可能推翻自己。</p>
       </div>
 
@@ -298,8 +278,8 @@
   <section class="section" id="novels">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="kicker">小说</span>
-        <h2>两篇<span class="grad">化名写作</span>的校园故事。</h2>
+        <span class="kicker">07 / 小说</span>
+        <h2>两篇化名写作的校园故事。</h2>
         <p class="section-lead">共 16 章 5.3 万字。内容清水，人名全部化名，情节虚构，不指向任何真人真事。需要密码进入。</p>
       </div>
 
@@ -308,10 +288,8 @@
           <div class="tile-icon">P</div>
           <h3>PHC 与 XXX</h3>
           <p>一张借书卡、一间四楼旧期刊室、一支笔尖歪掉的旧钢笔。从高一那个雪夜到毕业那天，八章，约 25000 字。已完结。</p>
-          <div class="card-actions" style="margin-top:20px">
-            <a class="btn btn-primary" href="novels-lock.html">输入密码进入
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+          <div class="card-actions">
+            <a class="card-link" href="novels-lock.html">输入密码进入 <span class="arrow">→</span></a>
           </div>
         </article>
 
@@ -319,10 +297,8 @@
           <div class="tile-icon">Z</div>
           <h3>ZYH 与 TZY</h3>
           <p>课桌中间一条看不见的界河、一场迟到一年半的道歉、一张手绘的分科表。八章，约 27500 字。已完结。</p>
-          <div class="card-actions" style="margin-top:20px">
-            <a class="btn btn-primary" href="novels-lock.html">输入密码进入
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+          <div class="card-actions">
+            <a class="card-link" href="novels-lock.html">输入密码进入 <span class="arrow">→</span></a>
           </div>
         </article>
       </div>
@@ -331,15 +307,12 @@
 
   <!-- ============ CTA ============ -->
   <section class="cta reveal" id="contact">
-    <div class="cta-bg" aria-hidden="true"></div>
     <div class="wrap cta-in reveal">
-      <h2>想聊项目、报 Bug，<br />或者<span class="grad">只是打个招呼</span>。</h2>
+      <h2>想聊项目、报 Bug，或者只是打个招呼。</h2>
       <p>GitHub 是最快的方式。我读每一条 Issue，但回复速度取决于作业写完没有。</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="https://github.com/deepseekv5" target="_blank" rel="noopener">访问 GitHub
-          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
-        <a class="btn btn-ghost btn-lg" href="https://deepseekv5.github.io/jutian-studio/" target="_blank" rel="noopener">巨天工作室</a>
+        <a class="btn btn-primary" href="https://github.com/deepseekv5" target="_blank" rel="noopener">访问 GitHub <span class="arrow">↗</span></a>
+        <a class="btn btn-ghost" href="https://deepseekv5.github.io/jutian-studio/" target="_blank" rel="noopener">巨天工作室 <span class="arrow">↗</span></a>
       </div>
     </div>
   </section>
@@ -382,7 +355,7 @@
     </div>
     <div class="foot-note">
       <span data-v="foot">© 2026 deepseekv5 · 本站纯静态 · 无统计 · 无 Cookie</span>
-      <span>最后更新 2026-12-03</span>
+      <span class="mono">最后更新 2026-12-03</span>
     </div>
   </div>
 </footer>
