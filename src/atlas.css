@@ -40,7 +40,7 @@
 .rotor{transform-origin:center;transform-box:view-box}
 .sun,.sun-ring{position:absolute;border-radius:50%;inset:18%;background:var(--yellow)}
 .sun{
- background:linear-gradient(100deg,#ffeb00 15%,#ffe100 57%,#ffef00);
+ background:linear-gradient(100deg,#3a7a5f 15%,#2f5d4a 57%,#204a39);
  mask-image:linear-gradient(150deg,#000 15%,#000 48%,#0003 83%,transparent 100%);
  overflow:hidden
 }

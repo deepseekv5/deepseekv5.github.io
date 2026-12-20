@@ -2,7 +2,7 @@
 @font-face{font-family:Martian;font-weight:100 800;src:url(../media/fonts/martian-mono.woff2) format("woff2");font-display:swap}
 @font-face{font-family:FieldSC;font-weight:100 900;src:url(../media/fonts/field-sc.woff2) format("woff2");font-display:swap}
 :root{
-  --paper:#f5f5f3;--ink:#171819;--white:#fff;--yellow:#ffef00;--muted:#777a7d;
+  --paper:#f5f5f3;--ink:#171819;--white:#fff;--yellow:#2f5d4a;--muted:#777a7d;
   --mono:Martian,Consolas,monospace;--display:Anybody,Arial,sans-serif;--zh:FieldSC,"PingFang SC","Microsoft YaHei",sans-serif;
   --body:Anybody,var(--zh);--rail:0px;--pad:clamp(40px,5.4vw,128px);
   --bottom:clamp(30px,6.2vh,96px);--edge:clamp(30px,3.6vw,90px);--top:clamp(28px,5.6vh,84px);
@@ -30,7 +30,7 @@ i{font-style:normal}
 [data-icon]{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;flex:none;pointer-events:none}
 .sr,.skip:not(:focus){width:1px;height:1px;overflow:hidden;clip-path:inset(50%);position:absolute;white-space:nowrap;top:0;left:0}
 .skip:focus{position:fixed;z-index:100;top:10px;left:14px;background:var(--yellow);color:var(--ink);padding:12px}
-::selection{background:#fbed14;color:#151514}
+::selection{background:#2f5d4a;color:#fff}
 .icon-button,.close,.round-set button{width:44px;height:44px;display:grid;place-items:center;position:relative;font-size:21px;flex:none}
 .icon-button:before,.round-set button:before,.close:before{content:"";position:absolute;inset:2px;background:var(--bg-button,transparent);border:1px solid var(--outline-button,transparent);border-radius:100%;transition:scale .24s var(--ease),background .2s,border-color .2s}
 .icon-button i,.close i,.round-set button i{position:relative;transition:transform .25s var(--ease)}

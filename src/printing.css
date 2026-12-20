@@ -164,7 +164,7 @@ body.clean #home[data-shape=portrait] .heliograph{left:51%;top:46%}
   top:32.2%;left:76.4%;width:min(68vw,105vh);color:#505d68;
   transform:translate(calc(-50% - var(--mx)*12px),calc(-50% - var(--my)*8px)) rotate(-16deg)}
 #home[data-climate="02"]:not(.sliced,.mapped) .sea-orbit{visibility:visible}
-.sea-orbit .orbit-glow{stroke:#ffdf00}
+.sea-orbit .orbit-glow{stroke:#2f5d4a}
 .sea-orbit .orbit-advance{stroke:#fff;animation:meridian 26s linear infinite}
 @keyframes meridian{to{stroke-dashoffset:-1000}}
 #home[data-climate="02"]:not(.sliced,.mapped) .station-letter{opacity:.601}
