@@ -1,0 +1,156 @@
+/* 导航轮只显示同一片测区。方位环旋转时，地标和站序保持正读。 */
+.dial-chart{
+  mask-image:radial-gradient(closest-side,#000 57%,#000e 69%,#0004 80%,transparent 88%);
+  transform:translateZ(8px)
+}
+.dial-axis{opacity:.38}
+.dial-chart[data-layout=relief]{mask-image:radial-gradient(closest-side,#000 78%,transparent 84%)}
+.dial-peak{inset:0}
+.pin-dial{position:absolute;top:0;left:0;display:block;color:#f2f4f4;transform-style:preserve-3d}
+.dial-peak .pin-dial i{
+  position:absolute;inset:0 auto auto 0;width:calc(var(--d)*.017);background:#e1e6e9;
+  border:calc(var(--d)*.0042) solid #151b20;box-shadow:0 0 0 1px #13191b
+}
+.pin-dial:not(.here) i:after{display:none}
+.pin-dial b{
+  position:absolute;bottom:calc(var(--d)*.022);left:0;translate:-50% 0;display:grid;place-items:center;
+  width:calc(var(--d)*.067);aspect-ratio:1;
+  filter:drop-shadow(0 1px 1px #0a1015) drop-shadow(0 1px 5px #070b0e)
+}
+.pin-dial b svg{width:100%;height:100%}
+.pin-dial.here{color:var(--yellow)}
+.pin-dial.here b{width:calc(var(--d)*.083)}
+.dial-peak .pin-dial.here i{background:var(--yellow);width:calc(var(--d)*.023)}
+.pin-dial em{
+  position:absolute;top:calc(var(--d)*.021);translate:-50% 0;
+  padding:2px 3px;font:650 clamp(9px,calc(var(--d)*.021),16px)/1 var(--mono);background:#11161be0
+}
+.dial-location{
+  position:absolute;top:16.5%;width:100%;text-align:center;transform:translateZ(17px);
+  color:var(--yellow);font:675 clamp(11px,calc(var(--d)*.025),23px)/1.2 var(--body);
+  letter-spacing:.075em;text-shadow:0 1px 4px #0b0e11;pointer-events:none;
+  transition:opacity .22s var(--ease),translate .22s var(--ease)
+}
+.dial-course{top:16%;opacity:0;transition:opacity .16s ease}
+.dial.turning .dial-course{opacity:1}
+.dial.turning .dial-location{opacity:0;translate:0 4px}
+.bearing{mask-image:radial-gradient(closest-side,#0000 63%,#000 88%)}
+.bearing:before{height:16%}
+.bearing i{height:5%;top:9%;width:2.4%}
+.dial-label{inset:69.8% 22% auto;background:none}
+@media(max-width:560px),(max-height:560px){
+ .dial-label{inset:68.5% 17% auto}
+ .pin-dial b{width:calc(var(--d)*.078)}
+ .pin-dial.here b{width:calc(var(--d)*.092)}
+ .pin-dial em{font-size:8px}
+ .dial-location{top:17%;letter-spacing:.025em}
+}
+
+/* 全线地形，图签由站台投影，栏目不占用地标位置。 */
+#home.mapped .heliograph{top:52%;left:50%;width:min(80vw,94vh);opacity:.23}
+#home.mapped .home-info{visibility:hidden;pointer-events:none}
+#home.mapped .registration{opacity:.33}
+.chart-head{
+  position:absolute;inset:calc(var(--top) + 72px) var(--home-left) auto var(--home-left);
+  display:flex;justify-content:space-between;align-items:center
+}
+ .chart-head h2{font:850 clamp(24px,2.48vw,50px)/1 var(--zh);letter-spacing:-.025em}
+.chart-head button{
+  font:690 14px/1 var(--zh);display:flex;align-items:center;gap:9px;padding:10px 14px;
+  color:#101316;background:var(--yellow);clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%)
+}
+.chart-head button{color:#161d21;background:#fff;box-shadow:inset 0 -2px var(--yellow)}
+.chart-head button:hover{background:var(--yellow);color:#15191a}
+.mapped .cross-section{visibility:hidden}
+.chart-head i{font-size:19px}
+.map-signs{position:absolute;inset:0;pointer-events:none}
+.map-signs button{
+  --flag:white;--text:#12171b;--code:#171e20;
+  position:absolute;top:0;left:0;translate:-50% -50%;isolation:isolate;display:flex;align-items:center;
+  height:clamp(40px,3.21vw,62px);color:var(--text);pointer-events:auto;
+  transition-property:color,background-color,scale,opacity;
+  font:770 clamp(15px,1.1vw,23px)/1 var(--zh);filter:drop-shadow(0 3px 6px #0f192333)
+}
+.map-signs button span,.map-signs button b{display:grid;place-items:center;height:100%;position:relative}
+.map-signs button b{font:inherit;background:var(--flag);padding:0 .93em;clip-path:polygon(0 0,100% 0,100% 78%,calc(100% - .52em) 100%,0 100%)}
+.map-signs button span{aspect-ratio:1;background:var(--code);font:710 1.05em var(--mono);color:white}
+.map-signs button[aria-pressed=true]{--flag:#151a1e;--text:white;--code:var(--yellow);z-index:2}
+.map-signs button[aria-pressed=true] span{color:#11161a}
+.map-signs button:is(:hover,:focus-visible){--flag:var(--yellow);--text:#11171b;z-index:3}
+.map-signs button i{
+  position:absolute;top:50%;left:50%;pointer-events:none;height:1px;
+  background:#192023;box-shadow:1px 1px #ffffffab;transform-origin:0 50%
+}
+.map-signs button i:after{
+  content:"";position:absolute;top:0;right:0;translate:50% -50%;rotate:45deg;
+  box-sizing:border-box;width:11px;aspect-ratio:1;background:var(--code);border:2px solid #11171b;outline:1px solid #fff
+}
+.map-signs[data-aligning] button{pointer-events:none}
+body.clean .map-signs{display:none}
+@media(max-width:740px),(max-height:540px){
+  .map-signs button{font-size:12px;height:36px}
+  .chart-head{top:80px;gap:10px}
+}
+@media(max-width:575px),(max-height:460px){
+  .map-signs button b{padding:0 .57em}
+  .map-signs button{font-size:12px;height:38px}
+  .chart-head{display:flex;justify-content:space-between;align-items:center;right:var(--home-left)}
+  .chart-head h2{font-size:21px}
+  .chart-head button{padding:8px 10px;font-size:12px}
+}
+@media(max-height:540px){
+  .chart-head{top:78px}
+  .map-signs button b{display:none}
+  .map-signs button{font-size:14px;height:36px}
+}
+@media(max-height:519px) and (orientation:landscape){
+  .chart-head{top:58px}
+}
+@media(max-width:740px),(max-height:540px){
+  .map-signs button i:after{width:7px;border-width:1px}
+}
+
+.map-touch:focus-visible{
+ outline:0;
+ --reg:linear-gradient(#1b2027 0 0);
+ background:
+ var(--reg) left 2.2% top 5%/18px 2px,var(--reg) left 2.2% bottom 5%/18px 2px,
+ var(--reg) right 2.2% top 5%/18px 2px,var(--reg) right 2.2% bottom 5%/18px 2px,
+ var(--reg) left 2.2% top 5%/2px 18px,var(--reg) left 2.2% bottom 5%/2px 18px,
+ var(--reg) right 2.2% top 5%/2px 18px,var(--reg) right 2.2% bottom 5%/2px 18px;
+ background-repeat:no-repeat
+}
+@media(forced-colors:active){.map-touch:focus-visible{outline:2px solid Highlight;outline-offset:-4px}}
+.dial-chart[data-layout=relief] ~ .dial-peak .pin-dial b{display:none}
+.dial-chart[data-layout=relief] ~ .dial-peak .pin-dial em{top:calc(var(--d)*.027)}
+.dial-chart:not([data-layout]) ~ .dial-peak{visibility:hidden}
+
+/* 两个取景动作共用一处避让框。航测视角沿用底图和全部地面落点。 */
+.chart-actions{display:flex;align-items:center;gap:8px;pointer-events:auto}
+.chart-head .sat-view{order:-1;background:#192327;color:#fff;box-shadow:none}
+.chart-head .sat-view:hover,.chart-head .sat-view[aria-pressed=true]{background:var(--yellow);color:#181b1e}
+.sat-view b{font-weight:inherit}
+.map-survey{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;color:#15222c}
+.map-survey .scope-zone{opacity:.143}
+.map-survey .live .scope-zone{opacity:.29}
+.map-survey .datum-fine{opacity:.29}
+.map-survey .live .datum-fine{opacity:.9}
+.map-survey [data-survey]:not(.live) .scope-beam{display:none}
+.map-survey .scope-beam{transform-origin:0px 0px;animation:ground-beacon 28s linear infinite}
+@keyframes ground-beacon{to{rotate:360deg}}
+.map-signs button[aria-pressed=true] i:after{
+ box-shadow:0 0 0 2px #181d21,0 0 0 4px #ffeb00;outline:none
+}
+@media(max-width:650px),(max-height:500px){
+  .map-survey .scope-zone{opacity:.1}
+  .map-survey .live .scope-zone{opacity:.23}
+  .map-survey .datum-fine{opacity:.12}
+  .map-survey .live .datum-fine{opacity:.72}
+  .chart-head .sat-view,.chart-head [data-open=transect]{gap:5px;padding:8px}
+  .chart-actions{gap:5px}
+}
+@media(max-width:378px){
+ .chart-head .sat-view b{display:none}
+ .chart-head h2{font-size:20px}
+}
+html[data-motion=off] .map-survey .scope-beam{animation:none}

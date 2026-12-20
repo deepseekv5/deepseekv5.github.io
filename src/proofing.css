@@ -1,0 +1,105 @@
+/* 灯箱采用和印刷台相同的版心。校样镜的三倍矢量印样在镜片外裁掉。 */
+#poster{inset:0;--frame-h:min(82dvh,105vw);--dark:#141a20;--rim:clamp(5px,.82vmin,10px)}
+#poster::backdrop{background:#10151bec;backdrop-filter:blur(18px) saturate(.38)}
+#poster:before{
+ content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+ background:linear-gradient(110deg,#ffffff0a,transparent),radial-gradient(#bcd0e865 .86px,transparent .99px) center / 14px 14px;
+ mask-image:radial-gradient(ellipse,#0001 24%,#000c 83%,#0004)
+}
+#poster .full-poster{
+ position:relative;height:var(--frame-h);aspect-ratio:5/7;
+ box-shadow:0 8px 33px 3px #0005;cursor:zoom-in;touch-action:none;user-select:none
+}
+#poster.examining .full-poster{cursor:crosshair}
+#poster .proof-line{
+ position:absolute;pointer-events:none;top:50%;left:50%;translate:-50% -50%;
+}
+.proof-line:before,.proof-line:after{
+ --tip:linear-gradient(90deg,#fcfbfbe6 0 16px,transparent 16px calc(100% - 16px),#fcfbfbe6 calc(100% - 16px));
+ --lead:linear-gradient(#fcfbfbe6 0 16px,transparent 16px calc(100% - 16px),#fcfbfbe6 calc(100% - 16px));
+ position:absolute;content:"";inset:-13px;
+ background:var(--tip) top left/100% 1px,var(--tip) bottom left/100% 1px,var(--lead) top left/1px 100%,var(--lead) top right/1px 100%;
+ background-repeat:no-repeat
+}
+.proof-line:after{
+ inset:-13px -26px;
+ background:repeating-linear-gradient(#dce2e8b0 0 1px,transparent 1px 7px) 0 50%/6px 94%,
+  repeating-linear-gradient(#dce2e892 0 1px,transparent 1px 35px) 0 50%/11px 94%;
+ background-repeat:no-repeat
+}
+.examining .proof-line:after{
+ background:repeating-linear-gradient(90deg,#fff9 0 7px,transparent 7px 10px) left var(--py)/100% 1px no-repeat
+}
+.examining .proof-line i{position:absolute;top:var(--py);left:var(--px);width:15px;height:15px;border:1px solid #161719;outline:1px solid #fbfaf9;translate:-50% -50%;border-radius:100%}
+.proof-tag{position:absolute;top:var(--top);left:var(--edge);display:grid;gap:10px;pointer-events:none}
+.proof-tag b{font:855 clamp(24px,2.17vw,44px)/1.12 var(--zh);letter-spacing:.045em}
+.proof-tag small{font:650 clamp(10px,.91vw,14px)/1 var(--mono);white-space:pre;color:var(--yellow)}
+#poster .close{top:var(--top);right:var(--edge)}
+.proof-tools{
+ position:absolute;bottom:var(--bottom);left:var(--edge);display:grid;align-items:start;gap:6px;padding:0
+}
+.proof-tools button{
+ height:45px;min-width:122px;padding-inline:16px;
+ display:flex;align-items:center;justify-content:flex-start;gap:10px;
+ background:#161b20de;border:1px solid #ffffff53;box-shadow:0 4px 9px #0a0e1330;
+ font:680 clamp(14px,1vw,19px)/1 var(--zh);letter-spacing:.04em
+}
+.proof-tools i{width:18px}
+.proof-tools button:hover{color:#151719;background:#fbfbfa}
+.proof-tools button[aria-pressed=true]{background:var(--yellow);color:var(--dark);border-color:transparent}
+.proof-tools button[aria-busy=true]{cursor:progress;opacity:.63}
+.loupe{
+ position:absolute;z-index:3;top:0;left:0;pointer-events:none;width:clamp(136px,min(24vw,32dvh),409px);aspect-ratio:1;
+ background:conic-gradient(#f4f4ef,#6a717a 20%,#d7d9dc 34%,#7d878c 45%,#edf1f4 62%,#a5aaae 76%,#fff 91%,#f4f4ef);
+ padding:var(--rim);border-radius:100%;box-shadow:0 2px 0 #17191b,0 8px 14px #151b20a0,0 20px 35px #171a1b5a;will-change:transform
+}
+.loupe>div{position:absolute;inset:var(--rim);background:#13171a;overflow:hidden;border-radius:100%;outline:2px solid #15181b;isolation:isolate}
+.loupe>div:after{content:"";position:absolute;inset:0;border-radius:100%;box-shadow:inset 3px 5px 18px #17181960;background:linear-gradient(139deg,#ffffff27,transparent 43%)}
+.loupe b{
+ position:absolute;bottom:-.5em;left:50%;translate:-50% 0;display:block;
+ background:var(--yellow);font:705 12px/1 var(--mono);color:var(--dark);padding:5px 9px;box-shadow:0 3px #131619
+}
+.loupe i{
+ position:absolute;inset:45% 45%;filter:drop-shadow(0 0 1px #fff);
+ background:linear-gradient(#17181c,#17181c) 50% 50% / 100% 1.3px no-repeat,linear-gradient(#17181c,#17181c) 50% 50% / 1.3px 100% no-repeat
+}
+.lens-paper{position:absolute;top:0;left:0;will-change:transform}
+.enlarged{font-family:var(--mono);width:100%;height:100%;overflow:hidden}
+.save-result{position:absolute;left:50%;bottom:max(28px,10dvh);translate:-50% 0;background:var(--yellow);color:#14171a;font:695 14px var(--zh);padding:12px 21px;white-space:nowrap;pointer-events:none}
+@media(max-aspect-ratio:1/1),(max-width:740px) and (orientation:portrait){
+ #poster{--frame-h:min(72dvh,115vw)}
+ .proof-line:after{display:none}
+ .proof-tag{top:max(17px,4dvh);gap:6px}
+ .proof-tag b{font-size:clamp(19px,4.6vw,32px)}
+ #poster .close{top:max(14px,3dvh)}
+ #poster .round-set{left:var(--edge);top:auto;bottom:max(19px,4.2dvh);right:auto;transform:none;gap:6px}
+ .proof-tools{left:auto;right:var(--edge);bottom:max(19px,4.2dvh);display:flex}
+ .proof-tools button{height:44px;min-width:0;padding:0 clamp(8px,2.5vw,21px);font-size:clamp(12px,3.27vw,17px);gap:6px}
+ .proof-tools i{width:15px}
+ .loupe{width:min(43vw,25dvh)}
+ .save-result{bottom:17dvh}
+}
+@media(max-aspect-ratio:1/1) and (max-height:650px){
+ #poster{--frame-h:min(64dvh,116vw)}
+ .proof-tag{top:max(12px,2.9dvh)}
+ #poster .close{top:9px}
+ #poster .round-set,.proof-tools{bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+ #poster .round-set{gap:3px}
+ #poster .round-set button{width:37px}
+ .proof-tools button{padding:0 7px;font-size:12px;gap:4px}
+}
+@media(min-aspect-ratio:1001/1000) and (max-width:950px){
+ #poster{--frame-h:min(81dvh,74vw)}
+ .proof-tools button{height:40px;min-width:0;padding:0 11px;gap:8px;font-size:13px}
+ #poster .round-set{top:50%;bottom:auto;left:var(--edge);right:var(--edge);justify-content:space-between;transform:translateY(-50%)}
+ .proof-tag b{font-size:20px}
+}
+@media(min-aspect-ratio:1001/1000) and (max-height:495px){
+ .proof-tag{gap:4px}
+ .proof-tag b{font-size:18px}
+ .proof-tools button{height:34px;font-size:12px}
+ .proof-tools i{width:15px}
+ .proof-line:after{display:none}
+}

@@ -1,0 +1,177 @@
+/* B：保留白边与对版十字。 */
+#home{--stock:#f5f6f3;--end:#e8eaec;}
+#home:is([data-shape=desk],[data-shape=wide]) .diorama{
+ mask-image:var(--paper-plate);mask-size:100% 100%;mask-repeat:no-repeat
+}
+body.clean #home .diorama{mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(0deg,#0000,#000 11%,#000 88%,#0000);mask-composite:intersect}
+body.clean #home .diorama:after{display:none}
+#home[data-shape=desk] .home-info{width:min(32.6vw,64vh);top:32.4%}
+#home:not(.mapped)[data-shape=desk] .heliograph{width:min(50vw,76vh);top:39.3%;left:67.2%}
+#home:not(.mapped)[data-shape=desk][data-climate="03"] .heliograph{left:70.4%;top:40.8%}
+body.clean #home:not(.mapped)[data-shape=desk] .heliograph{left:50%;top:44%}
+.contour-sheet canvas{opacity:.222}
+.contour-sheet svg{opacity:.324}
+.chart-paper{mask-image:var(--paper-ridge);mask-size:100% 100%}
+.byline b{letter-spacing:.137em}
+.home-info h1:before,.home-info h1:after{opacity:.6}
+.home-info h1:after{left:-5.4%}
+.launch{clip-path:polygon(0 0,100% 0,100% 72%,92% 100%,0 100%)}
+.cross-section{bottom:calc(var(--dock-size) + var(--dock-y) + 4.8vh)}
+.cross-section canvas{opacity:.828}
+
+#home[data-shape=portrait] .diorama{mask-image:linear-gradient(0deg,#0000 12%,#0008 22%,#000 36%,#000 65%,#0005 75%,transparent 78%)}
+body.clean #home[data-shape=portrait] .diorama{mask-image:linear-gradient(0deg,#0000 0%,#000 16%,#000 81%,#0000)}
+@media(min-width:576px){
+ #home[data-shape=portrait] h1{width:min(48vw,367px)}
+ #home[data-shape=portrait] .home-info{top:12.7%}
+ #home[data-shape=portrait] .byline b{font-size:clamp(18px,2.67vw,23px)}
+ #home[data-shape=portrait] .launch{width:25vw;max-width:201px}
+ #home[data-shape=portrait] .heliograph{top:45%;width:min(81vw,65vh)}
+ #home[data-shape=portrait] .diorama{mask-image:linear-gradient(0deg,transparent 8%,#0007 16%,#000 30%,#000 64%,#0004 72%,transparent 75%)}
+}
+@media(max-width:760px) and (min-height:611px) and (max-height:738px){
+ #home[data-shape=portrait] .home-info{top:12.7%}
+ #home[data-shape=portrait] .launch{width:27vw;font-size:13px}
+
+}
+@media(max-height:610px) and (orientation:portrait){
+ #home[data-shape=portrait] .home-info{top:max(12.2%,62px)}
+ #home[data-shape=portrait] .byline{width:fit-content}
+ #home[data-shape=portrait] .launch{width:30vw}
+ #home[data-shape=portrait] .byline [lang],#home[data-shape=portrait] .byline [aria-hidden]{display:none}
+
+ #home[data-shape=portrait] .diorama{mask-image:linear-gradient(0deg,transparent 23%,#0008 28%,#000 39%,#000 66%,#0004 75%,transparent 78%)}
+}
+@media(min-aspect-ratio:21/10){
+ #home:is([data-shape=desk],[data-shape=wide]) .diorama{mask-image:linear-gradient(90deg,transparent 36%,#0005 42%,#000 53%,#000 86%,transparent 100%),linear-gradient(0deg,#0000 10%,#000 25%,#000 91%,#0000);mask-composite:intersect}
+ body.clean #home:is([data-shape=desk],[data-shape=wide]) .diorama{mask-image:linear-gradient(90deg,transparent 16%,#000 29%,#000 70%,transparent 84%),linear-gradient(0deg,#0000 10%,#000 25%,#000 91%,#0000)}
+}
+body[data-page=projects] .nav{--nav-ink:#fff;--nav-paper:#15191f}
+.nav .utilities .icon-button:before{
+ border-radius:0;border:none;
+ clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%)
+}
+.nav .utilities .icon-button:after{
+ content:"";position:absolute;inset:5px 3px 2px;background:#0b14231f;clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%);z-index:-2
+}
+
+.nav-trigger span{font-weight:799}
+@media(max-width:540px){
+ .nav .utilities .icon-button:after{display:none}
+ .nav .utilities .icon-button:before{opacity:.8}
+}
+
+/* 第一次合成已经含有模型与导航；整幅等高线、网屏在它后面逐层落版。 */
+#home:not(.printed) .plot{visibility:hidden}
+
+/* 一张水平切片图可和实体白模、暗底线版组合。 */
+.diorama:not(.rendered) canvas{opacity:0}
+#home.sliced .scene-viewport .diorama,body.clean #home.sliced .scene-viewport .diorama{mask:none}
+#home.sliced .scene-viewport .diorama:after{display:none}
+#home.sliced .site-drawing:before{
+ content:"";position:absolute;width:42%;height:12%;left:68%;top:82%;translate:-50% -50%;opacity:.8;
+ background:radial-gradient(closest-side,#27324442,#373c4812 64%,transparent);pointer-events:none
+}
+#home.sliced .heliograph .sun{
+ background:repeating-linear-gradient(-62deg,var(--pen) 0 1px,transparent 1.16px 5px);
+ mask-image:linear-gradient(114deg,transparent,#000 62%);opacity:.21
+}
+#home.sliced .heliograph .sun:before,#home.sliced .heliograph .sun:after{display:none}
+#home.sliced[data-shape=desk] .heliograph{left:70.2%;top:43%;width:min(58vw,82vh)}
+#home.sliced .heliograph svg{opacity:.4}
+#home.sliced .sun-cursor{border-right-color:var(--yellow);border-width:4px}
+#home.sliced .sun-ring{opacity:.23}
+body.clean #home.sliced .site-drawing:before{left:50%;top:90%;width:78%}
+body.clean #home.sliced[data-shape=desk] .heliograph{left:52%;top:43%}
+.slice-rule{
+ position:absolute;left:var(--home-left);bottom:calc(var(--dock-size) + var(--dock-y) + 4vh);width:min(23vw,366px);
+ display:grid;align-items:center;gap:3px;pointer-events:auto
+}
+.slice-rule label{display:flex;align-items:center;gap:10px;font:770 clamp(13px,1.1vw,20px)/1.2 var(--zh)}
+.slice-rule label i{font-size:1.26em}
+.slice-rule output{margin-left:auto;font:620 clamp(11px,.81vw,16px)/1 var(--mono)}
+.slice-rule span{color:var(--faint);font:660 clamp(11px,.82vw,16px)/1.35 var(--zh);letter-spacing:.05em}
+#stratum-gap{
+ --ratio:68%;width:100%;height:34px;appearance:none;background:linear-gradient(to right,var(--pen) 0 var(--ratio),var(--line) var(--ratio)) center/100% 3px no-repeat;touch-action:none;
+ border:none;padding:0;margin:0;cursor:ew-resize;color:var(--pen)
+}
+#stratum-gap::-webkit-slider-thumb{appearance:none;background:var(--yellow);border:2px solid #171819;outline:1px solid #fff;width:16px;height:22px}
+#stratum-gap::-moz-range-thumb{border-radius:0;background:var(--yellow);border:2px solid #171819;outline:1px solid #fff;width:13px;height:18px}
+#home.sliced .cross-section{display:none}
+.render-tools .slice-toggle{margin-left:.44vw}
+.render-tools .slice-toggle:after{content:"";position:absolute;left:calc(-.22vw - 2px);top:26%;height:48%;width:1px;background:currentColor;opacity:.35}
+.render-tools .slice-toggle[aria-pressed=true]{color:var(--ink)}
+#home .render-tools .slice-toggle[aria-pressed=true]:before{background:var(--yellow)}
+#home .render-tools .slice-toggle[aria-pressed=true] i{color:var(--ink)}
+#home .render-tools .slice-toggle[aria-pressed=true] svg{scale:1 1.27}
+#home[data-shape=portrait].sliced .site-drawing:before{left:50%;width:80%;top:69%}
+@media(max-height:729px){
+ .slice-rule{bottom:calc(var(--dock-size) + var(--dock-y) + 2vh);gap:0}
+ .slice-rule span{display:none}
+}
+@media(max-height:615px){
+ .slice-rule{display:flex;gap:10px;width:29vw}
+ .slice-rule output,.slice-rule label i{display:none}
+ .slice-rule label{white-space:nowrap;font-size:12px}
+}
+#home[data-shape=wide] .slice-rule{display:none}
+#home[data-shape=portrait] .slice-rule{display:none}
+
+@media(max-width:600px){
+
+ #home[data-shape=portrait] .render-tools .slice-toggle{margin-left:2px}
+
+}
+
+#home.sliced[data-shape=portrait] .site-drawing:before{left:51%;top:68%;width:75%}
+body.clean #home.sliced[data-shape=portrait] .site-drawing:before{top:71%;width:83%}
+body.clean #home[data-shape=portrait] .heliograph{left:51%;top:46%}
+#home.sliced .site-drawing:before{top:79%;width:39%;left:68%}
+
+/* 纸背套印。只在实体图中显示，站号的下缘会被远山和建筑真正盖住。 */
+.station-letter{
+ position:absolute;top:5.7%;left:70.1%;pointer-events:none;user-select:none;white-space:nowrap;
+ transform:translate(calc(-50% - var(--mx)*.026em),calc(-.014em * var(--my))) skewX(-5deg);
+ font:884 min(37.2vw,55.4vh)/1 var(--display);font-stretch:120%;letter-spacing:-.044em;
+ color:#627689;opacity:.677;
+ mask-image:linear-gradient(0deg,#0000 18%,#0003 51%,#000e 92%),radial-gradient(#0009 1px,#0000 1.43px);
+ mask-size:100% 100%,5px 5px;transition:color .34s,opacity .36s
+}
+#home[data-mode=ink] .station-letter{color:#a9bccd;opacity:.472}
+#home:is(.sliced,.mapped) .station-letter,body.clean .station-letter{opacity:0;visibility:hidden}
+#home:not(.sliced,.mapped) .heliograph svg{
+ opacity:.435;mask-image:linear-gradient(90deg,#0000 3%,#0004 14%,#000 29%,#000 91%,#0001)
+}
+#home:not(.sliced,.mapped) .sun{inset:29.6%;translate:-22% -16%}
+#home:not(.sliced,.mapped) .sun-ring{opacity:.282}
+#home:not(.sliced,.mapped) .sun-cursor{opacity:.666}
+#home[data-shape=wide] .station-letter{top:10.6%;font-size:min(34vw,52vh)}
+#home[data-shape=portrait] .station-letter{
+ left:49%;top:18.6%;font-size:min(71vw,36.7vh);letter-spacing:-.051em;mask-size:100% 100%,4px 4px
+}
+@media(max-aspect-ratio:7/10){
+ #home[data-shape=portrait] .station-letter{top:20.7%;font-size:min(72vw,36.2vh)}
+}
+@media(min-aspect-ratio:7/10) and (max-aspect-ratio:51/50){
+ #home[data-shape=portrait] .station-letter{top:20%;font-size:37.6vh}
+}
+@media(max-aspect-ratio:7/10){
+ #home[data-shape=portrait][data-climate="01"]:not(.sliced,.mapped) .sun{inset:27.6%;translate:-32% -39%}
+}
+
+/* 海湾轨道线从高架的西端托起，在山顶的实体后面收回。 */
+.sea-orbit{position:absolute;visibility:hidden;pointer-events:none;overflow:visible;
+  top:32.2%;left:76.4%;width:min(68vw,105vh);color:#505d68;
+  transform:translate(calc(-50% - var(--mx)*12px),calc(-50% - var(--my)*8px)) rotate(-16deg)}
+#home[data-climate="02"]:not(.sliced,.mapped) .sea-orbit{visibility:visible}
+.sea-orbit .orbit-glow{stroke:#ffdf00}
+.sea-orbit .orbit-advance{stroke:#fff;animation:meridian 26s linear infinite}
+@keyframes meridian{to{stroke-dashoffset:-1000}}
+#home[data-climate="02"]:not(.sliced,.mapped) .station-letter{opacity:.601}
+#home[data-climate="02"]:not(.sliced,.mapped) .sun{inset:35.7%;translate:-12% -28%}
+#home[data-climate="02"]:not(.sliced,.mapped) .sun-cursor{opacity:.33}
+#home[data-climate="02"][data-mode=ink] .sea-orbit{color:#d5e0e6}
+#home[data-climate="02"][data-shape=portrait]:not(.sliced,.mapped) .sun{inset:34.3%;translate:-23% -30%}
+#home[data-shape=portrait] .sea-orbit{left:57.7%;width:min(137vw,72vh);top:42.7%}
+body.clean #home .sea-orbit{left:61%;top:31.6%}
+body.clean #home[data-shape=portrait] .sea-orbit{left:55%;top:40%}

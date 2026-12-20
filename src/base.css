@@ -1,0 +1,85 @@
+@font-face{font-family:Anybody;font-stretch:50% 150%;font-weight:100 900;src:url(../media/fonts/anybody.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Martian;font-weight:100 800;src:url(../media/fonts/martian-mono.woff2) format("woff2");font-display:swap}
+@font-face{font-family:FieldSC;font-weight:100 900;src:url(../media/fonts/field-sc.woff2) format("woff2");font-display:swap}
+:root{
+  --paper:#f5f5f3;--ink:#171819;--white:#fff;--yellow:#ffef00;--muted:#777a7d;
+  --mono:Martian,Consolas,monospace;--display:Anybody,Arial,sans-serif;--zh:FieldSC,"PingFang SC","Microsoft YaHei",sans-serif;
+  --body:Anybody,var(--zh);--rail:0px;--pad:clamp(40px,5.4vw,128px);
+  --bottom:clamp(30px,6.2vh,96px);--edge:clamp(30px,3.6vw,90px);--top:clamp(28px,5.6vh,84px);
+  --ease:cubic-bezier(.18,.78,.21,1);--depth:0 3px 12px #1113;
+  --mx:0;--my:0;--swipe:1;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,figure{margin:0}
+body{color:var(--ink);background:var(--paper);font:500 16px/1.45 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overscroll-behavior:none}
+body,html,#app{width:100%;height:100%;overflow:hidden}
+/* 立体纸张变化时，不允许焦点或滚动锚点把全屏容器挤出视口。 */
+#app{height:100dvh;position:relative;isolation:isolate;overflow:clip;overflow-anchor:none}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+button{appearance:none;border:0;border-radius:0;margin:0;padding:0;background:none}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #0080af;outline-offset:3px}
+a,button{transition:background-color .17s,color .17s,scale .15s var(--ease),translate .23s var(--ease),opacity .18s}
+a:active,button:active{scale:.97;transition-duration:60ms}
+img,svg,canvas,i{display:block;user-select:none}
+img{-webkit-user-drag:none}
+i{font-style:normal}
+[hidden]{display:none!important}
+.icon{width:100%;height:auto;pointer-events:none}
+[data-icon]{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;flex:none;pointer-events:none}
+.sr,.skip:not(:focus){width:1px;height:1px;overflow:hidden;clip-path:inset(50%);position:absolute;white-space:nowrap;top:0;left:0}
+.skip:focus{position:fixed;z-index:100;top:10px;left:14px;background:var(--yellow);color:var(--ink);padding:12px}
+::selection{background:#fbed14;color:#151514}
+.icon-button,.close,.round-set button{width:44px;height:44px;display:grid;place-items:center;position:relative;font-size:21px;flex:none}
+.icon-button:before,.round-set button:before,.close:before{content:"";position:absolute;inset:2px;background:var(--bg-button,transparent);border:1px solid var(--outline-button,transparent);border-radius:100%;transition:scale .24s var(--ease),background .2s,border-color .2s}
+.icon-button i,.close i,.round-set button i{position:relative;transition:transform .25s var(--ease)}
+.round-set{display:flex;gap:8px;align-items:center;--outline-button:currentColor}
+.round-set button{font-size:19px}
+.close{font-size:27px}
+@media(hover:hover){
+  :is(.icon-button,.close,.round-set button):hover{color:var(--ink)}
+  :is(.icon-button,.close,.round-set button):hover:before{background:var(--yellow);scale:1.08;border-color:transparent}
+  .close:hover i{transform:rotate(90deg)}
+  .round-set button:first-child:hover i{transform:translateX(-2px)}
+  .round-set button:last-child:hover i{transform:translateX(2px)}
+}
+.signal{background:repeating-linear-gradient(115deg,currentColor 0 3px,transparent 3px 5px);height:9px;width:35px;display:inline-block}
+#main{position:absolute;inset:0 0 0 var(--rail);isolation:isolate;outline:none;overflow:clip;background:#dedede}
+/* 换页和移动焦点时只滚动列表、抽屉等内容区。固定画布不能跟着按钮平移。 */
+.screen{position:absolute;inset:0;isolation:isolate;overflow:clip;--h:1}
+.screen.current{z-index:2}
+.screen>.wrap{margin:0;width:100%;height:100%;position:relative}
+.section-head{display:flex;align-items:center;font:900 clamp(32px,3.45vw,68px)/1.12 var(--zh);letter-spacing:-.045em;position:absolute;left:var(--edge);top:var(--top);z-index:3;gap:.27em}
+.section-head i{display:grid;place-items:center;width:.81em;height:.81em;background:var(--yellow);color:#151617;clip-path:polygon(0 0,100% 0,100% 73%,74% 100%,0 100%)}
+.section-head i .icon{width:.56em;height:.56em}
+.action{display:flex;align-items:center;gap:36px;background:var(--ink);color:white;padding:0 17px 0 24px;height:50px;min-width:150px;justify-content:space-between;font:700 16px/1 var(--zh);box-shadow:var(--depth);position:relative}
+.action i{font-size:19px;transition:transform .3s var(--ease)}
+.action:hover{color:var(--ink);background:var(--yellow)}
+.action:hover i{transform:translateX(3px)}
+.idea-kicker,.model-label{display:flex;align-items:center;gap:13px;font:670 clamp(11px,.96vw,18px)/1 var(--display);font-stretch:112%;letter-spacing:.17em}
+.byline .signal,.model-label .signal{height:1em;width:3em;background:repeating-linear-gradient(117deg,#191a1b 0 3px,transparent 3px 6px),var(--yellow);clip-path:polygon(15% 0,100% 0,85% 100%,0 100%)}
+/* 画面预览 */
+body.clean :is(.mark,.rail,.home-hud,.utilities,.gallery-hud,.grid-lines,.dust,.scene-media:after){display:none!important}
+body.clean #main,body.clean .screen:not(.hero){left:0;bottom:0}
+.restore{position:absolute;right:var(--edge);bottom:calc(var(--bottom) * .8 + env(safe-area-inset-bottom));z-index:11;display:flex;align-items:center;gap:8px;padding:0 18px;height:46px;font-size:14px;font-weight:650;border-radius:28px;background:#1b1e22c9;color:white}
+.restore i{width:21px}
+.restore:hover{background:var(--yellow);color:var(--ink)}
+.restore.quiet:not(:hover,:focus-visible){opacity:0}
+@media(max-width:760px),(max-height:470px){
+ :root{--rail:0px;--tab:calc(69px + env(safe-area-inset-bottom));--pad:6vw;--edge:5.8vw;--top:max(calc(env(safe-area-inset-top) + 16px),25px);--bottom:max(4.2vh,24px)}
+.screen:not(.hero){bottom:var(--tab)}
+ .section-head{font-size:29px;gap:6px}
+ .restore{bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+@media(max-width:760px) and (max-height:680px) and (orientation:portrait){
+ :root{--tab:calc(60px + env(safe-area-inset-bottom));--bottom:20px}
+}
+@media(max-width:760px) and (orientation:landscape),(max-height:470px) and (orientation:landscape){
+ :root{--tab:56px;--top:19px;--bottom:15px;--edge:4vw}
+ .section-head{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:0ms!important}
+}
+html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:after{animation-duration:0ms!important;transition-duration:0ms!important;animation-delay:0ms!important}

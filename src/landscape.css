@@ -1,0 +1,48 @@
+/* 遮挡来自每处地形的实际轮廓。原画和远景分别保持刚性投影。 */
+.film{
+ --look-x:clamp(-1,calc(var(--mx,0) + var(--push-x,0)),1);
+ --look-y:clamp(-1,calc(var(--my,0) + var(--push-y,0)),1)
+}
+.plate{position:absolute;inset:0;overflow:hidden;pointer-events:none;isolation:isolate}
+.plate :is(.distance,.instruments,.tide,.scene-art,.near,.map-tint,.map-face,.map-toe){
+ position:absolute;display:block;inset:0;width:100%;height:100%;max-width:none;object-fit:fill
+}
+.plate :is(.distance,.map-tint){transform:translate3d(calc(var(--look-x)*.92%),calc(var(--look-y)*1.04%),0) scale(1.035)}
+.plate .instruments{
+ opacity:1;fill:none;stroke:white;overflow:visible;
+ transform:translate3d(calc(var(--look-x)*.28%),calc(var(--look-y)*.29%),0) scale(1.006)
+}
+.plate:not(.depth-ready) :is(.distance,.instruments,.near),
+.film.raw :is(.distance,.instruments,.near,.tide){visibility:hidden}
+.plate .tide{transform:translate3d(calc(var(--look-x)*-.41%),calc(var(--look-y)*-.49%),0) scale(1.013)}
+.film:not(.raw) .plate.depth-ready .scene-art,.plate .map-face{
+ clip-path:var(--ridge);transform:translate3d(calc(var(--look-x)*-.41%),calc(var(--look-y)*-.49%),0) scale(1.013)
+}
+.plate :is(.near,.map-toe){
+ clip-path:var(--slope);transform:translate3d(calc(var(--look-x)*-.85%),calc(var(--look-y)*-1.09%),0) scale(1.031)
+}
+.instruments .marks{stroke-width:1.65;stroke:#fff;opacity:.95}
+.instruments .orbit-edge{stroke-width:1.1;stroke:#f8fafcdb}
+.instruments .bold{stroke-width:6;stroke:#ffe300}
+.instruments .beaded{stroke-width:2.6;stroke-dasharray:2 8;stroke:white;opacity:.88}
+.instruments .sweeper{stroke-width:2.5;stroke-dasharray:112 630;stroke:#fffaf0;animation:orbit-edge 8s linear infinite}
+.instruments .orbit-line{stroke-width:.95;stroke:#fff;opacity:.86}
+.instruments [class^=band-]{stroke-width:.95;opacity:.45}
+.instruments .band-0{stroke:var(--yellow);stroke-width:3.2;opacity:.91}
+.instruments .band-4{stroke:#fff;stroke-width:1.6;opacity:.98}
+.instruments .band-2{stroke-dasharray:1.6 7;stroke-width:3;opacity:.84}
+.instruments .orrery{stroke:var(--yellow);stroke-width:3.6;stroke-dasharray:126 340 15 22 6 223;animation:radio-ring 21s linear infinite}
+.instruments .vector{stroke:#fff;stroke-width:1.1;opacity:.81;fill:#fafaed0c}
+.instruments .vector.fine{stroke-width:1;stroke-dasharray:5 5}
+.instruments .reflector{fill:#fff;stroke:none}
+.instruments .sky-pin circle{fill:#1d292e4d;stroke-width:1.6}
+.instruments .sky-pin circle:nth-child(2){fill:var(--yellow);stroke:none}
+.instruments .sky-pin path{stroke-width:1.4}
+.instruments .array-chart [class^=band-]{opacity:.54}
+.instruments .array-chart .band-6,.instruments .array-chart .band-11{stroke-width:2.3;opacity:.94}
+.instruments .scheme-sand .bold{stroke:#fff}
+@keyframes orbit-edge{to{stroke-dashoffset:-742}}
+@keyframes radio-ring{to{stroke-dashoffset:2196}}
+body:is([data-page]:not([data-page=gallery]),:has(dialog[open])) .instruments *,
+.film.raw .instruments *{animation-play-state:paused}
+html[data-motion=off] .instruments *{animation:none!important}

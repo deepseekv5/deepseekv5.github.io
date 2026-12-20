@@ -1,0 +1,381 @@
+/* 模型分解图和装配索引都以三维画布为坐标原点。 */
+.bench,.assembly-index,.assembly-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.assembly-index{z-index:2}
+.assembly-lines{overflow:visible}
+.assembly-lines path{fill:none;stroke:#edf5fe;stroke-width:1.25}
+.assembly-lines .call-shadow{stroke:#0f131ae3;stroke-width:3.55}
+.assembly-lines circle{fill:#fff;stroke:#192028;stroke-width:1.7}
+.assembly-lines rect{fill:none;stroke:var(--yellow);stroke-width:1.45}
+.assembly-lines .over .call-line{stroke:var(--yellow);stroke-width:2.45}
+.assembly-lines .over circle{fill:var(--yellow)}
+.assembly-index button{
+ --a:1;position:absolute;pointer-events:auto;min-height:40px;touch-action:manipulation;
+ display:flex;align-items:center;justify-content:center;gap:10px;padding:0 15px 0 7px;
+ background:#151a1ef0;color:white;box-shadow:0 4px 12px #0003;
+ border:1px solid #f7f8faa1;font:740 clamp(14px,1.14vw,22px)/1 var(--zh);letter-spacing:.04em;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);white-space:nowrap
+}
+.assembly-index button small{
+ display:grid;place-items:center;width:1.74em;aspect-ratio:1;background:#eef0f1;color:#171b1f;
+ font:690 .78em/1 var(--mono);letter-spacing:0
+}
+.assembly-index button:is(:hover,:focus-visible,[aria-pressed=true]){background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.assembly-index button:is(:hover,:focus-visible,[aria-pressed=true]) small{background:#14181e;color:var(--yellow)}
+.assembly-index button:focus-visible{outline:none;box-shadow:inset 0 0 0 1px #242933}
+.assembly-index button[aria-pressed=true]:after{content:"";width:.85em;height:.85em;
+ background:linear-gradient(45deg,transparent 42%,currentColor 45% 55%,transparent 58%),linear-gradient(-45deg,transparent 42%,currentColor 45% 55%,transparent 58%)}
+.assembly-index .over .call-cross{stroke:var(--yellow);stroke-width:3}
+.assembly-index .over .call-shadow{stroke-width:5.4}
+.assembly-index[data-inspecting=true] g:not(.over){opacity:.36}
+.assembly-index[data-inspecting=true] button:not(:hover,:focus-visible,[aria-pressed=true]){color:#d0d6df}
+.bench-blueprint,.orientation{display:none}
+@media(max-width:940px),(max-height:677px){
+ .assembly-index button{min-height:34px;font-size:12px;gap:6px;padding:0 11px 0 5px}
+}
+@media(max-width:600px),(max-height:460px){
+ .assembly-index button{min-height:33px;font-size:12px;gap:4px;padding:0 8px;font-weight:680;letter-spacing:0}
+ .assembly-index button small{display:none}
+ .assembly-lines rect{stroke-width:1.1}
+ .assembly-lines .call-shadow{stroke-width:2.6}
+ .assembly-lines path{stroke-width:1}
+}
+
+/* 展台背板和从右侧切入的记录纸。 */
+.exhibit{
+ --paper-split:60.6%;--graph:#1b2024;
+ background:radial-gradient(ellipse 48% 65% at 30% 38%,#505961 0%,#303942 47%,#192027 81%,#13191e 100%)
+}
+.exhibit .wrap{isolation:isolate}
+.exhibit .wrap:before{
+ background:radial-gradient(#d8e4f059 .9px,transparent 1.03px) center/8px 8px;
+ mask-image:linear-gradient(68deg,black,transparent 46%)
+}
+.spec-paper{
+ position:absolute;inset:0;pointer-events:none;background:var(--yellow);
+ clip-path:polygon(calc(var(--paper-split) + 4.68%) 0,100% 0,100% 100%,calc(var(--paper-split) - 4.8%) 100%,calc(var(--paper-split) - 1.6%) 67%,calc(var(--paper-split) - .3%) 65%,calc(var(--paper-split) + 2.8%) 31%,calc(var(--paper-split) + 1.8%) 29%)
+}
+.spec-paper:before,.spec-paper:after{
+ content:"";position:absolute;inset:0;
+ clip-path:polygon(calc(var(--paper-split) + 5.07%) 0,100% 0,100% 100%,calc(var(--paper-split) - 4.2%) 100%)
+}
+.spec-paper:before{
+ background:linear-gradient(107deg,#b3b6b5,transparent 67%),
+  radial-gradient(ellipse 40% 45% at 92% 62%,#fff,#f1f2ef 85%)
+}
+.spec-paper:after{
+ background:radial-gradient(circle,#181d236c 1px,transparent 1.17px) center / 6px 6px;
+ mask-image:linear-gradient(67deg,#000 38%,transparent 59%)
+}
+.spec-paper>div{position:absolute;z-index:1;mask-image:linear-gradient(107deg,transparent 19%,black 72%);background:none;width:48vw;right:0;height:100%;top:0;opacity:.091}
+.spec-paper>div:after{content:"";position:absolute;width:min(44vw,92dvh);aspect-ratio:1;background:var(--drawing) 0 0 / 300% 200% no-repeat;right:-20%;top:1%;translate:0 -50%;rotate:-11deg;filter:drop-shadow(5px -2px 0px #019cbb)}
+
+.bench{overflow:hidden;container-type:size}
+.bench:before{
+ content:"";position:absolute;left:50%;top:85%;width:69%;height:14%;translate:-50% -50%;opacity:.77;
+ background:var(--paper-floor) center/100% 100% no-repeat;transition:opacity .55s
+}
+.bench-number{
+ position:absolute;font:890 min(50cqw,62cqh)/1 var(--display);font-stretch:121%;
+ color:#d1dce5;letter-spacing:-.027em;top:6.4%;left:47.5%;
+ transform:translate(calc(-50% - var(--mx)*.022em),calc(var(--my)*-.014em)) skewX(-5deg);
+ white-space:nowrap;opacity:.81;
+ mask-image:linear-gradient(0deg,transparent 4%,#fff2 44%,#fff 88%),radial-gradient(#fffa 1.04px,#0000 1.27px);
+ mask-size:100% 100%,4px 4px;transition:opacity .35s
+}
+.exhibit[data-showing=node] .bench-number{top:9%}
+@container (max-aspect-ratio: 5/6){
+ .bench-number{top:calc(50cqh - 49cqw)}
+ .exhibit[data-showing=node] .bench-number{top:calc(50cqh - 50cqw)}
+}
+.model-stage:not(.unpacked) .axis{opacity:.41}
+.exhibit:is(.inspect-on,.scan-on) .bench-number,.exhibit .model-stage:is(.unpacked,.zoomed) .bench-number{visibility:hidden}
+@media(min-width:761px) and (max-height:639px){
+ .exhibit .bench-number{top:11%;font-size:min(46cqw,55cqh)}
+}
+.bench-blueprint{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:.86;pointer-events:none}
+.axis{opacity:.79}
+.orientation{position:absolute;top:76%;left:5.3%;display:grid;gap:7px;align-items:center;font:530 10px/1 var(--mono);letter-spacing:.05em;color:#ebeff3}
+.orientation i{height:3px;width:100%;background:repeating-linear-gradient(90deg,#eee 0 1px,transparent 1px 4px);opacity:.78}
+.orientation span:first-child{color:var(--yellow)}
+.unpacked .orientation{top:48%;left:2.35%;opacity:.65}
+.unpacked .bench-number,.inspect-on .bench-blueprint{opacity:.37}
+.inspect-on #model-view canvas{mask-image:radial-gradient(ellipse 54% 60% at 50% 50%,#000 73%,transparent 100%)}
+.orientation:has(span:empty){display:none}
+.bench:has(+.axis+#model-view.fallback) .orientation{display:none}
+.inspect-on .bench:before{opacity:.2}
+.model-info{color:var(--graph)}
+.model-label{color:#31363d;font-weight:680}
+#unit-code{font-weight:630}
+#model-title{font-weight:845;font-stretch:109%;letter-spacing:-.032em}
+.model-select{border-color:#23272c;border-bottom-color:#27293256}
+.model-select button{background:#1b1f23;color:#fff;box-shadow:none}
+.model-select button:is(:hover,:focus-visible){color:#17191c;background:var(--yellow)}
+#model-num{color:#33373a;font-weight:700}
+#model-description{font-weight:533;color:#30363c;text-align:left;text-wrap:balance}
+.model-buttons button{
+ border:1px solid #191d214f;border-radius:0;color:var(--graph);font-weight:711;
+ background-color:#eceeefdd;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)
+}
+.model-buttons button:is(:hover,:focus-visible){background-color:#fff;box-shadow:inset 0 -4px var(--ink)}
+.model-buttons button[aria-pressed=true]{background:var(--yellow);color:var(--ink);border-color:transparent;box-shadow:inset 0 -4px var(--ink)}
+.model-buttons button:focus-visible{outline:0;box-shadow:inset 0 0 0 3px #017e9b}
+.model-bottom{
+ left:var(--edge);width:auto;--tools:#f1f4f7;bottom:max(22px,calc(var(--bottom)*.74));
+ z-index:4;pointer-events:none;gap:clamp(11px,1.46vw,23px)
+}
+.model-bottom>*{pointer-events:auto}
+.model-bottom button[data-model]{color:var(--tools)}
+.model-bottom button[data-model]:hover,.cube-key:is(:focus-visible,:hover){color:var(--yellow)}
+.dots{gap:7px}
+.dots button{
+ position:relative;display:flex;align-items:flex-end;justify-content:flex-end;
+ width:clamp(68px,8.72vw,161px);height:clamp(46px,5.27vw,92px);overflow:hidden;
+ background:#d9dcddeb;color:#1f2326;font:750 clamp(9px,.69vw,14px)/1 var(--mono);padding:0 6px 7px 0;
+ clip-path:polygon(0 0,100% 0,100% 87%,91% 100%,0 100%)
+}
+.dots button img{
+ position:absolute;width:93%;height:129%;object-fit:contain;top:1%;left:-12%;transform:rotate(-12deg);
+ transition:scale .48s var(--ease),translate .42s var(--ease),rotate .62s var(--ease)
+}
+.dots button:is(:hover,:focus-visible){background:#fff;color:#191c21}
+.dots button[aria-pressed=true]{color:#161819;background:var(--yellow)}
+.dots button[aria-pressed=true] img{scale:1.09;translate:1% -9%;rotate:6deg}
+.dots button:hover img{translate:3% -11%;rotate:11deg}
+.dots button:before{background:#15191d43;height:2px;left:0}
+.dots button[aria-pressed=true]:before{background:var(--ink);height:4px}
+.dots button:focus-visible{outline:none;box-shadow:inset 0 0 0 3px #017e9b}
+.orthographic{position:relative;--cube:25px;--flap:49px;color:var(--tools)}
+.cube-key{height:48px;display:flex;gap:13px;align-items:center;justify-content:center;padding:0 5px;font:660 14px var(--zh);perspective:230px}
+.axis-cube{
+ width:var(--cube);height:var(--cube);position:relative;transform-style:preserve-3d;
+ pointer-events:none;display:block
+}
+.axis-cube i{
+ backface-visibility:hidden;position:absolute;inset:0;display:grid;place-items:center;
+ background:#21272f;color:#fff;border:1px solid currentColor;font:630 12px/1 var(--zh)
+}
+.axis-cube i:first-child,.axis-cube i:nth-child(5){color:#14181a;background:var(--yellow)}
+.axis-cube i:nth-child(3),.axis-cube i:nth-child(4){color:#14181a;background:#edf2f5}
+/* 视角盒展开后进入独立的图纸层，保留画布姿态。 */
+.model-print{position:absolute;top:50%;left:50%;width:min(100%,90vh);aspect-ratio:1;translate:-50% -50%;background:var(--drawing) 0 0 / 300% 200% no-repeat;filter:brightness(0) invert(1)}
+.drawn #model-still{opacity:0}
+.model-stage:has(.drawn) .bench-number{visibility:hidden}
+.orthographic+.proof-return{display:flex;gap:7px;align-items:center;height:43px;color:var(--tools);font:650 13px var(--zh)}
+.proof-return:hover{color:#757a7f}
+@media(max-aspect-ratio:1/1){.model-print{width:min(90%,39vh)}body.clean .model-print{width:100%}}
+@media(min-aspect-ratio:1001/1000){
+ body[data-page=projects] .utilities{--nav-ink:#191c20;--nav-paper:#fff}
+}
+
+@media(max-width:1160px),(max-height:748px){
+ .exhibit{--paper-split:59.7%}
+ .orientation{display:none}
+ .dots button{height:46px;width:clamp(60px,8.7vw,108px)}
+}
+@media(max-width:970px){
+ .exhibit{--paper-split:56%}
+ .orthographic{--cube:21px;--flap:44px}
+ .dots button{width:clamp(48px,8.82vw,82px)}
+ .model-bottom{bottom:max(8px,calc(var(--bottom)*.62))}
+}
+@media(max-aspect-ratio:1/1){
+ .exhibit{
+   --paper-split:51%;background:radial-gradient(ellipse 72% 50% at 50% 19%,#444e59,#1b222a 69%,#15191e)
+ }
+ .bench-number{font-size:min(53cqw,67cqh)}
+ .spec-paper{clip-path:polygon(0 var(--paper-split),33% var(--paper-split),36% calc(var(--paper-split) - 1%),64% calc(var(--paper-split) - 1%),67% var(--paper-split),100% var(--paper-split),100% 100%,0 100%)}
+ .spec-paper:before,.spec-paper:after{clip-path:inset(calc(var(--paper-split) + 3px) 0 0)}
+ .spec-paper:before{background:#f2f2ef}
+ .spec-paper:after{opacity:.2;mask-image:linear-gradient(-62deg,#000,transparent 39%)}
+.spec-paper>div{opacity:.061;width:100%;mask-image:linear-gradient(99deg,transparent 24%,black 97%)}.spec-paper>div:after{width:75vw;top:calc(var(--paper-split) + 4%);right:-19%}
+ .orientation{display:none}
+ .model-bottom{--tools:#1c2024}
+ .cube-key:is(:hover,:focus-visible),.model-bottom button[data-model]:hover{color:#006487}
+ .orthographic{--cube:22px}
+ .model-select{border-bottom:0}
+ .model-select button{background:transparent;border:1px solid #181c21aa;color:var(--ink)}
+ .dots button{height:clamp(45px,6.85dvh,65px);width:min(12vw,112px)}
+ .model-label{font-size:11px;gap:6px;letter-spacing:.01em}
+ .model-label .signal{width:1.56em}
+ #unit-code{border:0;padding-left:0;font-size:9px}
+ .inspect-on #unit-code{display:none}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .exhibit{--paper-split:50.68%}
+ .drag-note{bottom:0;font-size:10px}
+ .drag-note i{font-size:18px}
+ .model-bottom{bottom:1.49dvh;gap:9px}
+ .cube-key{height:42px;font-size:12px}
+ .cube-key>span:last-child{display:none}
+ .model-bottom .dots button{width:min(14vw,98px);height:45px;font-size:8px;padding:0 4px 7px 0}
+ .dots{gap:4px}.dots button img{width:106%;left:-16%;height:99%;top:6%}
+ .model-bottom .dots button[aria-pressed=true]:before{height:2px}
+ .bench-number{font-size:min(53cqw,67cqh)}
+ #model-title{font-stretch:94%;font-size:clamp(37px,12.65vw,73px)}
+ .model-label{font-size:10px}
+ #unit-code{font-size:8px}
+ .model-bottom button[data-model]{font-size:12px}
+}
+@media(max-height:712px) and (max-width:760px) and (orientation:portrait){
+ .exhibit{--paper-split:45.64%}
+ .model-bottom{bottom:.7dvh}
+ .model-bottom .dots button{height:38px}
+ .model-bottom button[data-model]{height:36px}
+ #unit-code{display:none}
+ #model-title{font-size:min(38px,12.5vw)}
+ .orthographic{--cube:19px}
+}
+@media(max-width:370px) and (orientation:portrait){
+ .cube-key{padding-inline:2px}
+ .model-bottom{gap:8px}
+ .model-bottom i{font-size:18px}
+}
+@media(max-height:560px) and (orientation:landscape),(max-width:760px) and (orientation:landscape){
+ .exhibit{--paper-split:51.8%}
+ .model-bottom{bottom:5px;gap:9px}
+ .model-bottom button[data-model]{font-size:12px;height:36px}
+ .model-bottom .dots button{height:34px;width:min(11.2vw,78px);font-size:8px;padding:0 4px 5px 0}
+ .model-bottom .dots button img{height:116%;width:98%;left:-12%;top:0}
+ .orthographic{--cube:18px;--flap:40px}
+ .cube-key{height:36px;font-size:11px;gap:7px}
+ .axis-cube i{font-size:9px}
+ .bench-number{font-size:min(53cqw,67cqh)}
+}
+
+@media(max-width:1080px) and (orientation:landscape){
+ .drag-note{right:11.6%;bottom:3.2%;font-size:12px}
+ .drag-note i{font-size:21px}
+}
+@media(min-width:761px) and (max-aspect-ratio:1/1){
+ .drag-note{bottom:5.3%}
+}
+@media(max-width:970px) and (orientation:landscape){
+ body[data-page=projects] .rail{left:45%}
+}
+
+.zoomed .drag-note{display:flex;z-index:4}
+.zoomed .drag-note>i,.zoomed .drag-note>span{display:none}
+.model-scale{
+ display:flex;gap:11px;align-items:center;justify-content:center;min-width:91px;height:37px;
+ pointer-events:auto;background:#191e24e8;border:1px solid #f5f7f899;
+ color:#fcfcfd;font:680 12px/1 var(--mono)
+}
+.model-scale:hover,.model-scale:focus-visible{background:var(--yellow);color:#171c22}
+.model-scale i{font-size:16px}
+.spec-paper{z-index:2}
+.model-info,.assembly-index{z-index:3}
+.model-stage.zoomed #model-view canvas,.inspect-on .bench-blueprint{
+ mask-image:radial-gradient(ellipse 63% 60% at 50% 50%,#000 74%,transparent 99%)
+}
+.model-stage.zoomed .bench-number,.model-stage.zoomed .orientation{opacity:0}
+body.clean .exhibit{background:radial-gradient(ellipse at 46% 37%,#434e5b,#242c34 54%,#11161b)}
+body.clean .exhibit :is(.spec-paper,.section-head,.model-info,.model-bottom,.axis,.assembly-index,.bench-number,.bench-blueprint,.orientation,.drag-note),
+body.clean .model-stage:before,body.clean .model-stage:after{display:none}
+body.clean .model-stage{inset:0;width:100%;height:100%}
+body.clean #model-view{outline:none}
+body.clean .model-stage #model-view canvas{mask-image:none}
+body.clean .bench:before{width:min(73%,94dvh)}
+body.clean[data-page=projects] .restore{z-index:9}
+@media(max-height:712px) and (orientation:portrait){
+ .zoomed .drag-note{bottom:1.3%}.model-scale{height:31px;min-width:75px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .zoomed .drag-note{bottom:1px;right:7%}.model-scale{height:29px;min-width:70px;gap:5px}
+}
+
+@supports(width:1cqh){
+ #model-view.fallback{container-type:size}
+ #model-view.fallback .model-print{width:min(100cqw,100cqh)}
+}
+
+/* 只在相机装配完成且站内拍过一张时，最近的小样才接替说明行。 */
+.screen-turn{
+ display:flex;align-items:center;gap:clamp(5px,.87em,18px);width:100%;min-height:max(40px,3.07em);
+ font:inherit;color:var(--ink);line-height:1;text-align:left
+}
+.screen-frame{height:2.96em;width:4.72em;background:#13161a;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.screen-frame canvas{object-fit:contain;width:100%;height:100%}
+.screen-frame:after{content:"";position:absolute;right:0;bottom:0;border-bottom:.73em solid var(--yellow);border-left:.73em solid transparent}
+.screen-turn small,.screen-turn b{display:block;white-space:nowrap}
+.screen-turn small{font-size:max(10px,.75em);color:#4f565b;font-weight:540}
+.screen-turn b{font-size:.95em;margin-top:.45em;font-weight:760}
+.screen-turn strong{display:flex;align-items:center;gap:.3em;margin-left:auto;padding:.64em .36em;font-size:max(12px,.88em);font-weight:730;white-space:nowrap;border-bottom:1px solid currentColor}
+.screen-turn i{font-size:1.25em;width:1.15em;height:1.15em}
+.screen-turn:is(:hover,:focus-visible) strong{background:var(--yellow)}
+@media(max-height:712px),(max-width:800px){
+ .screen-turn{min-height:39px;gap:8px}
+ .screen-frame{height:2.68em;width:4em}
+}
+@media(max-width:700px) and (orientation:landscape){
+ .screen-turn{gap:5px}
+ .screen-frame{width:3.52em}
+ .screen-turn strong{font-size:11px;padding-inline:.21em}
+}
+
+@media(max-height:365px) and (orientation:landscape){
+ #model-description.has-review{display:block;position:absolute;margin:0;right:0;top:-2px;min-height:0}
+ .screen-turn>span{display:none}
+ .screen-turn strong{border:0;height:29px;padding-block:0}
+ .screen-turn{min-height:32px}
+}
+@media(max-width:547px) and (max-height:365px) and (orientation:landscape){
+ .screen-turn strong span{display:none}
+ .screen-turn strong{padding:5px;min-width:33px}
+ .screen-turn i{font-size:20px}
+}
+
+#model-view.fallback{cursor:pointer}
+#model-view.fallback~.drag-note i:first-child{font-size:15px}
+#model-view.fallback~.drag-note{gap:7px}
+body.clean #model-view.fallback{cursor:auto}
+/* 拆解行程、方向角和转角共用原来提示拖动的位置，保留模型的可用高度。 */
+.model-stage:not(.zoomed) .model-travel:not([hidden])~.drag-note{display:none}
+.model-travel{
+ --stroke:#ffec00;
+ position:absolute;left:50%;translate:-50% 0;bottom:0;
+ display:grid;grid-template-columns:auto minmax(46px,1fr) 4.3em;gap:14px;align-items:center;z-index:3;
+ height:43px;width:min(407px,74%);padding:0 16px;color:#fff;background:#10161ef0;isolation:isolate;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);
+ border-top:1px solid #77848a;font:680 13px/1 var(--zh)
+}
+.model-travel label{letter-spacing:.04em;white-space:nowrap}
+.model-travel output{font:630 12px/1 var(--mono);color:var(--stroke);text-align:end}
+#travel{
+ appearance:none;cursor:ew-resize;border:0;touch-action:none;min-width:0;width:100%;height:100%;
+ background:linear-gradient(to right,var(--stroke) 0 var(--taken,100%),#949da3 var(--taken,100%) 100%) center 51%/100% 2px no-repeat,
+ repeating-linear-gradient(to right,#d3d5d7ac 0 1px,transparent 1px 5%) center 74% / 100% 4px no-repeat
+}
+#travel:focus-visible{outline:1px solid var(--stroke);outline-offset:-3px}
+#travel::-webkit-slider-thumb{appearance:none;width:13px;height:20px;background:var(--stroke);border-radius:1px;box-shadow:0 0 0 2px #12171b}
+#travel::-moz-range-thumb{width:13px;height:20px;background:var(--stroke);border-radius:1px;border:1px solid #12171b}
+body.clean .model-travel,.model-stage.zoomed .model-travel{display:none}
+.model-travel.drive{grid-template-columns:auto minmax(55px,1fr) 3.45em auto;padding-right:6px}
+.drive-paper,.drive-reset{display:inline-flex;align-items:center;justify-content:center;height:100%;color:inherit}
+.drive-paper{gap:6px;white-space:nowrap;letter-spacing:.03em}
+.drive-paper i{font-size:12px;color:var(--stroke)}
+.drive-reset{width:36px;font-size:18px}
+.drive-reset:disabled{opacity:.44;cursor:default}
+.drive-paper:hover,.drive-reset:not(:disabled):hover{color:var(--stroke)}
+.drive-paper:focus-visible,.drive-reset:focus-visible{outline:2px solid var(--stroke);outline-offset:-3px}
+@media (orientation:portrait),(max-height:660px),(max-width:913px){
+ .model-travel.drive{gap:7px;width:min(348px,86%);padding:0 5px 0 9px}
+ .drive-reset{width:32px;font-size:16px}
+}
+@media (orientation:portrait) and (max-height:676px),(max-height:461px){
+ .model-travel.drive{width:min(264px,87%);gap:5px}
+ .drive-reset{width:28px;font-size:15px}
+ .drive-paper{gap:2px}
+}
+@media (orientation:portrait),(max-height:660px),(max-width:913px){
+ .model-travel{height:35px;gap:8px;bottom:0;font-size:11px;width:min(322px,65%);padding:0 9px}
+ .model-travel output{font-size:10px}
+}
+@media (orientation:portrait) and (max-height:676px),(max-height:461px){
+ .model-travel{height:30px;width:min(231px,55%);padding:0 8px;gap:5px;font-size:10px;grid-template-columns:minmax(40px,1fr) 3.8em}
+ .model-travel label{display:none}
+ #travel::-webkit-slider-thumb{height:15px;width:12px}
+}
+/* 特别短的机身为行程尺留出基座下方的最后一圈外缘。 */
+@media(orientation:portrait) and (max-height:600px){
+ body:not(.clean) .model-stage:not(.zoomed):has(.model-travel.drive:not([hidden])) #model-view canvas{translate:0 -6px}
+}

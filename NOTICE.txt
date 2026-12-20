@@ -1,0 +1,74 @@
+YHMX · Field Terminal
+Copyright (c) 2026 YHMX
+https://github.com/Yhmx6/YHMX
+
+Software · MIT
+
+The MIT License in LICENSE applies to the original software, including
+JavaScript, HTML, CSS, shaders, procedural geometry, configuration,
+build tools, tests, code examples and inline code documentation.
+The package metadata describes this software license. Commercial use,
+modification and redistribution of the code are permitted. Include the
+copyright and permission notices from LICENSE in all copies or substantial
+portions of the software.
+
+Artwork and editorial content · CC BY-NC 4.0
+
+To the extent YHMX holds the rights, the original visual assets and
+standalone editorial content are licensed under Creative Commons
+Attribution-NonCommercial 4.0 International. This includes scene artwork,
+pre-rendered model images, poster artwork, screenshots and film stills
+(including media/visual, media/models and docs/images), as well as the
+original prose in the READMEs and guides. These materials keep their
+separate license when bundled with the software or embedded in HTML.
+The three fictional landscapes include AI-assisted imagery.
+
+When sharing these materials, credit YHMX, identify Field Terminal (2026),
+include the source and license links below, indicate changes and retain
+applicable notices. Commercial use of these materials requires separate
+permission unless otherwise permitted by law. Use your own or separately
+licensed assets and text for a commercial site.
+
+Source    https://github.com/Yhmx6/YHMX
+License   https://creativecommons.org/licenses/by-nc/4.0/
+Full text LICENSES/CC-BY-NC-4.0.txt
+
+Identity and third-party works
+
+The YHMX name, logotype and personal mark identify the original project.
+They may be shown as included in the sample and for credit. No trademark
+rights or endorsement are granted. Use your own identity for your site.
+The project licenses do not cover private journal entries or user content.
+
+Third-party software and fonts retain their own terms. The build copies
+the software licenses from the installed packages and embeds the notices
+in standalone editions.
+
+  Three.js        MIT           dist/three-LICENSE.txt
+  fflate          MIT           dist/fflate-LICENSE.txt
+  Anybody         SIL OFL 1.1   media/fonts/anybody-LICENSE.txt
+  Martian Mono    SIL OFL 1.1   media/fonts/martian-mono-LICENSE.txt
+  Noto Sans SC    SIL OFL 1.1   media/fonts/noto-sans-sc-LICENSE.txt
+
+YHMX Art Library · public edition
+
+The same split applies to the library and the archive. Original implementation
+code is under MIT. Original visual art, rendered assets, exported 3D assets,
+artistic audio samples, historical screenshots and editorial content carry
+CC BY-NC 4.0 to the extent owned by YHMX. These terms do not replace third-party
+licenses. Historical illustrations and software examples retain their original
+credits. No private journal, personal database or local camera application is
+part of this distribution.
+
+The library includes code and examples derived from the following MIT projects.
+Their complete notices are included in the website's library and download kits.
+
+  Motion assets · Leonxlnx (2026) · LICENSES/taste-LICENSE.txt
+  https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/assets/motion
+  Liquid Glass · gentpan (2026) · LICENSES/glass-LICENSE.txt
+  https://github.com/gentpan/liquidglass/blob/d5db099ef00828496aa2733e4f35542c05a0b1f8/lib/liquid-glass.js
+
+Inside a library download, the project license, CC text, this notice and the
+third-party notices are under standards/. The font licenses travel with the
+WOFF2 files in files/02-type/. Standalone historical demos are distributed
+with these notices. Retain the notices if redistributing the relevant files.

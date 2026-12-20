@@ -1,0 +1,174 @@
+/* 设置和指南是册子的两面。窄屏单页翻，中等以上并排阅读。 */
+#settings{
+ --spine:52%;--pad:clamp(20px,2.3vw,34px);width:min(925px,91vw);max-height:94dvh;
+ margin:auto;color:#1a1c1e;border-radius:0;background:#f6f6f2;overflow:auto;
+ display:grid;grid-template-columns:var(--spine) 1fr;grid-template-rows:86px auto;box-shadow:21px 27px 68px #03070c57
+}
+#settings:not([open]){display:none}
+#settings::backdrop{background:#0a0f15a1;backdrop-filter:blur(6px)}
+#settings>header{grid-area:1/2/2/3;align-items:center;height:auto;background:#fff;padding:0 calc(var(--pad) - 9px) 0 var(--pad)}
+#settings>header:before{opacity:.34}
+#settings>header h2{font:840 25px var(--zh);gap:11px}
+#settings .setting-body{grid-area:2/2/3/3;padding:13px var(--pad) var(--pad);display:flex;flex-direction:column}
+#settings .setting-body label{height:69px;font:635 17px var(--zh)}
+#settings .switch{border-radius:2px;width:54px;height:27px;padding:4px;background:#63676a}
+#settings .switch:before{border-radius:0;width:21px;height:19px;clip-path:polygon(0 0,100% 0,100% 74%,76% 100%,0 100%);box-shadow:none}
+#settings .switch:checked{background:#191c1f}
+#settings .switch:checked:before{transform:translateX(25px)}
+#settings .setting-body .action{height:53px;border-radius:0;font-size:17px;font-weight:750;margin-top:0}
+.binding{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1;min-height:77px}
+.binding small,.show-help{font:615 10px var(--mono);display:flex;gap:8px;align-items:center}
+.binding small i{width:26px;height:13px;background:repeating-linear-gradient(-57deg,#17191d 0 3px,transparent 3px 6px)}
+.binding small span{opacity:.45}
+.show-help{font:590 12px var(--zh);color:#484e54}
+#settings :is(.to-settings,.to-guide){display:none}
+.manual{
+ position:relative;grid-area:1/1/3/2;background:#171b20;color:#f9f9f7;
+ display:flex;flex-direction:column;transform-origin:100% center;isolation:isolate
+}
+.manual:after{
+ content:"";position:absolute;top:0;bottom:0;right:-6px;width:19px;pointer-events:none;
+ background:linear-gradient(90deg,transparent 0%,#0001 24%,#05080933 57%,#0005 66%,#ffffff10 69%,#0b0d1130 74%,transparent)
+}
+.manual-print{
+ height:128px;background:var(--yellow);color:#15171b;position:relative;isolation:isolate;
+ display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;overflow:hidden;padding:0 var(--pad);
+ container-type:size;flex-shrink:0
+}
+.manual-print h3{font:900 33px/1.15 var(--zh);letter-spacing:-.02em}
+.manual-print canvas{
+ position:absolute;width:121%;height:auto;left:77%;top:50%;translate:-50% -50%;opacity:.38;z-index:-1;rotate:-19deg;
+ mask-image:linear-gradient(to right,transparent 3%,#000 65%)
+}
+.chapter-no{
+ position:absolute;right:2.3cqw;bottom:-.166em;
+ font:830 min(121cqh,34cqw)/1 var(--display);font-stretch:87%;letter-spacing:.013em;opacity:.94;
+ transform:skewX(-6deg);
+ mask-image:linear-gradient(#000 44%,#0009),radial-gradient(circle,#000 .65px,#0000 1px);
+ mask-size:100% 100%,3px 3px
+}
+.manual-input{display:flex}
+.manual-input button{
+ font:700 14px var(--zh);height:36px;min-width:59px;color:#14181c;
+ transition:background .21s,color .21s;clip-path:polygon(0 0,100% 0,100% 76%,86% 100%,0 100%)
+}
+.manual-input button[aria-pressed=true]{background:#171b20;color:#fff}
+.manual-input button[aria-pressed=false]:hover{background:#f7f9f5}
+.manual-input button:focus-visible{outline:2px solid #505756;outline-offset:-3px}
+.manual-input button[aria-pressed=true]:focus-visible{outline-color:var(--yellow)}
+
+/* 书号在后，同站的小样在前。两道浅亮边在黑色大字上保留轮廓。 */
+.manual-sample{
+ position:absolute;pointer-events:none;filter:drop-shadow(-1.7px 1.7px 0 #fff) drop-shadow(1px 4px 3px #181b2020)
+}
+.manual-sample img{width:100%;height:100%;object-fit:contain;display:block}
+.manual-sample[data-sample="0"]{
+ height:133cqh;bottom:-35cqh;width:48cqw;right:21cqw;
+ mask-image:linear-gradient(90deg,transparent 3%,#000 25%,#000 69%,transparent 100%)
+}
+.manual-sample[data-sample="1"]{height:110cqh;bottom:-20cqh;width:33cqw;right:32cqw;rotate:-7deg}
+.manual-sample[data-sample="2"]{height:113cqh;bottom:-28cqh;width:22cqw;right:36cqw;rotate:-13deg}
+.manual-sample[data-sample="3"]{height:80cqh;bottom:-5cqh;width:31cqw;right:32cqw;rotate:-11deg}
+.manual-sample[data-sample="3"] img{background:#f7f7f3;padding:4px 4px 12px;object-fit:cover;object-position:64% 50%}
+.manual-sample[data-sample="4"]{height:115cqh;bottom:-20cqh;width:32cqw;right:33cqw}
+.manual-sample[data-sample="5"]{height:94cqh;bottom:-13cqh;width:33cqw;right:21cqw;rotate:-11deg}
+.manual-sample[data-sample="5"] img{filter:drop-shadow(2px 0 #fff) drop-shadow(0 -2px #fff)}
+.guide-nav{display:flex;padding:22px var(--pad) 0;gap:4px;justify-content:space-between}
+.guide-nav button{
+ flex:1;position:relative;font:660 15px var(--zh);letter-spacing:.025em;
+ background:#2e343b;color:#edeeef;height:40px;transition:background .18s,color .18s
+}
+.guide-nav button[aria-pressed=true]{background:var(--yellow);color:#12161a}
+.guide-nav button[aria-pressed=false]:hover{background:#f9f9f8;color:#1a1c21}
+.shortcuts{padding:13px var(--pad) calc(var(--pad) - 1px)}
+.shortcuts>div{display:flex;gap:14px;justify-content:flex-start;align-items:center;min-height:45px;border-bottom:1px solid #6f777d60}
+.shortcuts>div:last-child{border:none}
+.shortcuts b{display:flex;gap:4px;width:97px;flex:none}
+.shortcuts kbd{height:25px;min-width:27px;color:#fbfbf8;background:#494f54;border:1px solid #ffffff4f;border-bottom-width:3px;font-size:12px}
+.shortcuts span{font:535 14px/1.38 var(--zh)}
+.shortcuts:where(.touch-guide) kbd{
+ background:none;border:0;color:var(--yellow);font:650 14px var(--zh);padding:0;justify-content:flex-start
+}
+@media(min-width:816px) and (min-height:616px){
+ #settings{width:min(1012px,91vw)}
+ .guide-nav button{height:42px}
+ .shortcuts>div{min-height:50px}
+ .shortcuts span{font-size:clamp(14px,1.31vw,16px)}
+ .shortcuts kbd{font-size:13px}
+ #settings .setting-body label{height:75px}
+ .manual-print{height:133px}
+}
+@media(max-width:815px),(max-height:532px){
+ #settings{display:block;width:min(92vw,450px);--pad:clamp(17px,5vw,28px)}
+ #settings>header{height:70px}
+ #settings>header h2{font-size:22px}
+ #settings .setting-body label{height:62px;font-size:16px}
+ #settings .setting-body .action{height:48px}
+ #settings[data-leaf=controls] .manual,#settings[data-leaf=manual] .setting-body{display:none}
+ #settings .to-guide,#settings .to-settings{display:flex;align-items:center;gap:9px;font:635 15px var(--zh);height:44px}
+ #settings .to-guide{margin-left:-2px}
+ .to-guide i{font-size:19px}
+ .to-guide i:last-child{font-size:16px}
+ #settings .to-settings{justify-content:center;background:var(--yellow);color:#171a1d}
+ .manual-print{height:91px;gap:7px}
+ .manual-input button{font-size:13px;height:33px;min-width:54px}
+ .manual-print h3{font-size:25px}
+ .manual:after,.show-help{display:none}
+ .guide-nav{padding-top:13px}
+ .guide-nav button{font-size:14px;height:38px}
+ .shortcuts{padding-block:8px 13px}
+ .shortcuts>div{min-height:41px;gap:6px}
+ .shortcuts b{width:83px}
+ .shortcuts kbd{min-width:23px;height:23px;padding:0 3px;font-size:11px}
+ .shortcuts span{font-size:clamp(12px,3.5vw,14px)}
+}
+@media(max-height:560px){
+ #settings>header{height:45px}
+ #settings>header h2{font-size:18px}
+ #settings>header h2 i{width:21px}
+ #settings .setting-body{padding-block:4px 14px}
+ #settings .setting-body label{font-size:14px;height:46px}
+ #settings .setting-body .action{height:39px}
+ .binding{min-height:44px}
+ #settings .to-guide{font-size:13px}
+ .manual-print{height:54px;gap:9px;flex-direction:row;align-items:center;justify-content:flex-start}
+ .manual-print h3{font-size:20px}
+ .manual-input button{min-width:43px;height:30px;font-size:12px}
+ .manual-sample{display:none}
+ .chapter-no{font-size:101cqh;right:5cqw}
+ .guide-nav{padding-top:7px}
+ .guide-nav button{height:32px;font-size:13px}
+ .shortcuts{padding-block:4px}
+ .shortcuts>div{min-height:33px}
+ #settings .to-settings{height:33px;font-size:13px}
+}
+@media(max-height:442px) and (min-width:550px){
+ #settings[data-leaf=manual]{width:min(96vw,748px)}
+ .manual-print{height:39px;gap:13px}
+ .manual-print h3{font-size:17px}
+ .chapter-no{font-size:44px}
+ .shortcuts{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+ .shortcuts>div{min-height:39px;gap:5px}
+ .shortcuts span{font-size:11px}
+ .shortcuts b{width:71px;gap:2px}
+ .shortcuts kbd{min-width:20px;font-size:10px;padding:0 2px}
+}
+@media(max-width:365px){
+ .binding small{font-size:9px;gap:5px}
+ .binding small i{width:16px}
+ .manual-print h3{font-size:20px}
+ .manual-input button{min-width:46px}
+ .shortcuts>div{gap:5px}
+ .shortcuts b{width:71px;gap:2px}
+ .shortcuts kbd{min-width:20px;font-size:10px}
+ .shortcuts span{font-size:12px}
+}
+
+@media(max-height:415px){
+  #settings .setting-body{padding-block:0 8px}
+  #settings .setting-body label,#settings .setting-body .full-mode{height:39px;min-height:39px}
+  #settings .binding{min-height:41px}
+}
+@media(max-width:365px){
+  #settings .guide-nav button{font-size:12px}
+}
